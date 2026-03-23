@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item active">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+          <span class="nav-badge">1</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">My Applications</h1>
+            <p class="topbar-subtitle">Track all your bus pass applications</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h2>My Applications</h2>
+            <p>Track all your bus pass applications</p>
+          </div>
+          <a href="apply-pass.html" class="btn btn-primary btn-md">
+            ＋ New Application
+          </a>
+        </div>
+
+        <!-- SUMMARY STATS -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+          <div style="background: white; padding: 16px 20px; border-radius: 10px; border-left: 4px solid #2563EB;">
+            <div style="font-size: 28px; font-weight: 800; color: #111827; line-height: 1;" id="totalCount">3</div>
+            <div style="font-size: 12px; color: #6B7280; margin-top: 4px;">Total Applications</div>
+          </div>
+          <div style="background: white; padding: 16px 20px; border-radius: 10px; border-left: 4px solid #16A34A;">
+            <div style="font-size: 28px; font-weight: 800; color: #111827; line-height: 1;" id="approvedCount">1</div>
+            <div style="font-size: 12px; color: #6B7280; margin-top: 4px;">Approved</div>
+          </div>
+          <div style="background: white; padding: 16px 20px; border-radius: 10px; border-left: 4px solid #DC2626;">
+            <div style="font-size: 28px; font-weight: 800; color: #111827; line-height: 1;" id="rejectedCount">1</div>
+            <div style="font-size: 12px; color: #6B7280; margin-top: 4px;">Rejected</div>
+          </div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="status-filter-tabs">
+          <button class="filter-tab active" onclick="filterApplications('all')">
+            All Applications
+            <span class="filter-tab-count" id="countAll">3</span>
+          </button>
+          <button class="filter-tab" onclick="filterApplications('pending')">
+            <i data-lucide="hourglass" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Pending
+            <span class="filter-tab-count" id="countPending">1</span>
+          </button>
+          <button class="filter-tab" onclick="filterApplications('approved')">
+            <i data-lucide="check-circle" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Approved
+            <span class="filter-tab-count" id="countApproved">1</span>
+          </button>
+          <button class="filter-tab" onclick="filterApplications('rejected')">
+            <i data-lucide="x-circle" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Rejected
+            <span class="filter-tab-count" id="countRejected">1</span>
+          </button>
+        </div>
+
+        <!-- APPLICATIONS LIST -->
+        <div id="applicationsList">
+          <!-- Applications will be rendered here by JavaScript -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <span class="empty-state-icon"><i data-lucide="clipboard-list" style="width:48px;height:48px;color:#9CA3AF"></i></span>
+          <h3>No Applications Found</h3>
+          <p>You haven't applied for a bus pass yet.</p>
+          <a href="apply-pass.html" class="btn btn-primary btn-md">Apply Now <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="delete-modal-overlay" id="deleteModal" style="display:none;">
+    <div class="delete-modal">
+      <div class="delete-modal-icon"><i data-lucide="trash-2" style="width:32px;height:32px;color:#DC2626"></i></div>
+      <h3>Remove Application?</h3>
+      <p>Are you sure you want to remove this application from your history?</p>
+      <div class="delete-modal-id" id="deleteModalId">BP-2025-00000</div>
+      <div class="delete-modal-warning" id="deleteModalWarning">
+        <i data-lucide="alert-triangle" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Note: Only removes from your view. Admin records are not affected. Active passes will still work.
+      </div>
+      <div class="delete-modal-btns">
+        <button class="btn btn-secondary btn-md" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger btn-md" id="confirmDeleteBtn" onclick="confirmDelete()"><i data-lucide="trash-2" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../assets/js/status.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

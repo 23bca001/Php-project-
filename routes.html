@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Routes — BusPass Pro Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ADMIN SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-brand-icon"><i data-lucide="shield"></i></div>
+      <div class="admin-brand-text">
+        <h2>BusPass Pro</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="admin-nav-label">OVERVIEW</div>
+      <a href="dashboard.html" class="admin-nav-item">
+        <span><i data-lucide="home"></i></span><span>Dashboard</span>
+      </a>
+
+      <div class="admin-nav-label">MANAGEMENT</div>
+      <a href="applications.html" class="admin-nav-item">
+        <span><i data-lucide="clipboard-list"></i></span><span>Applications</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+      <a href="users.html" class="admin-nav-item">
+        <span><i data-lucide="users"></i></span><span>Users</span>
+      </a>
+      <a href="payments.html" class="admin-nav-item">
+        <span><i data-lucide="indian-rupee"></i></span><span>Payments</span>
+        <span class="admin-nav-badge">3</span>
+      </a>
+      <a href="passes.html" class="admin-nav-item">
+        <span><i data-lucide="ticket"></i></span><span>Bus Passes</span>
+      </a>
+
+      <div class="admin-nav-label">SETTINGS</div>
+      <a href="routes.html" class="admin-nav-item active">
+        <span><i data-lucide="map"></i></span><span>Routes</span>
+      </a>
+      <a href="conductors.html" class="admin-nav-item">
+        <span><i data-lucide="bus"></i></span><span>Conductors</span>
+      </a>
+      <a href="scan-logs.html" class="admin-nav-item">
+        <span><i data-lucide="bar-chart-2"></i></span><span>Scan Logs</span>
+      </a>
+      <a href="settings.html" class="admin-nav-item">
+        <span><i data-lucide="settings"></i></span><span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" class="admin-nav-item" style="color:rgba(255,100,100,.8)">
+        <span><i data-lucide="log-out"></i></span><span>Logout</span>
+      </a>
+      <div class="admin-user">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-user-name">Admin</div>
+          <div class="admin-user-role">Super Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="admin-topbar-left">
+          <h2>Routes</h2>
+          <p>Manage bus routes and fares</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button class="btn btn-primary btn-md" onclick="openAddRoute()">
+          + Add Route
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE BODY -->
+    <main class="page-body">
+
+<!-- Stats -->
+<div class="admin-stats-grid" style="grid-template-columns:repeat(4,1fr)">
+<div class="admin-stat-card blue" style="animation: fadeSlideUp 350ms 50ms ease-out both;">
+<div class="admin-stat-icon" style="background:#EFF6FF"><i data-lucide="map"></i></div>
+<div class="admin-stat-value">6</div>
+<div class="admin-stat-label">TOTAL ROUTES</div>
+<div class="admin-stat-change up"><i data-lucide="trending-up"></i> 1 this month</div>
+</div>
+<div class="admin-stat-card green" style="animation: fadeSlideUp 350ms 100ms ease-out both;">
+<div class="admin-stat-icon" style="background:#F0FDF4"><i data-lucide="check"></i></div>
+<div class="admin-stat-value">5</div>
+<div class="admin-stat-label">ACTIVE</div>
+<div class="admin-stat-change up">Running daily</div>
+</div>
+<div class="admin-stat-card orange" style="animation: fadeSlideUp 350ms 150ms ease-out both;">
+<div class="admin-stat-icon" style="background:#FFF7ED"><i data-lucide="ban"></i></div>
+<div class="admin-stat-value">1</div>
+<div class="admin-stat-label">INACTIVE</div>
+<div class="admin-stat-change">Needs review</div>
+</div>
+<div class="admin-stat-card red" style="animation: fadeSlideUp 350ms 200ms ease-out both;">
+<div class="admin-stat-icon" style="background:#FEF2F2"><i data-lucide="ticket"></i></div>
+<div class="admin-stat-value">18</div>
+<div class="admin-stat-label">PASSES ISSUED</div>
+<div class="admin-stat-change">On these routes</div>
+</div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar" style="animation: fadeSlideUp 350ms 100ms ease-out both;">
+<div class="admin-filter-tabs">
+<div class="admin-filter-tab active" onclick="filterRoutes('all',event)">
+All <span class="admin-filter-tab-count">6</span>
+</div>
+<div class="admin-filter-tab" onclick="filterRoutes('active',event)">
+<i data-lucide="check"></i> Active <span class="admin-filter-tab-count">5</span>
+</div>
+<div class="admin-filter-tab" onclick="filterRoutes('inactive',event)">
+<i data-lucide="ban"></i> Inactive <span class="admin-filter-tab-count">1</span>
+</div>
+</div>
+<div class="filter-bar-row">
+<input id="routeSearch" class="input" style="max-width:260px" placeholder="Search route..." oninput="searchRoutes()">
+<button class="btn btn-secondary btn-sm" onclick="resetRouteFilters()">
+<i data-lucide="rotate-ccw"></i> Reset
+</button>
+</div>
+</div>
+
+<!-- Inline Add/Edit Form -->
+<div class="inline-form-section" id="routeInlineForm" style="display:none;background:white;border-radius:var(--radius-lg);border:1px solid var(--border);padding:24px;margin-bottom:20px; animation: fadeSlideUp 350ms ease-out both;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+<h3 id="routeFormTitle" style="font-size:15px;font-weight:700;margin:0">Add New Route</h3>
+<button onclick="closeRouteForm()" class="btn btn-secondary btn-sm"><i data-lucide="x"></i> Cancel</button>
+</div>
+<div class="route-form-section">
+<p class="route-form-section-title"><i data-lucide="map-pin"></i> Route Information</p>
+<div class="route-form-row">
+<div class="route-form-group">
+<label>From City</label>
+<input type="text" id="routeFrom" class="input" placeholder="e.g. Surat" list="cityList" autocomplete="off" oninput="updateStudentFare()">
+</div>
+<div class="route-form-group">
+<label>To City</label>
+<input type="text" id="routeTo" class="input" placeholder="e.g. Songadh" list="cityList" autocomplete="off" oninput="updateStudentFare()">
+</div>
+</div>
+<div class="route-form-row" style="margin-top:14px">
+<div class="route-form-group">
+<label>Distance (km)</label>
+<input type="number" id="routeDistance" class="input" placeholder="e.g. 165" min="1">
+</div>
+<div class="route-form-group">
+<label>Status</label>
+<select id="routeStatus" class="input">
+<option value="active"><i data-lucide="check"></i> Active</option>
+<option value="inactive"><i data-lucide="ban"></i> Inactive</option>
+</select>
+</div>
+</div>
+</div>
+<div class="route-form-section">
+<p class="route-form-section-title"><i data-lucide="indian-rupee"></i> Fare Details</p>
+<div class="route-form-row">
+<div class="route-form-group">
+<label><i data-lucide="bus"></i> Local Fare (₹/month)</label>
+<input type="number" id="localFare" class="input" placeholder="e.g. 380" min="1" oninput="updateStudentFare()">
+</div>
+<div class="route-form-group">
+<label><i data-lucide="zap"></i> Express Fare (₹/month)</label>
+<input type="number" id="expressFare" class="input" placeholder="e.g. 520" min="1" oninput="updateStudentFare()">
+</div>
+</div>
+<div class="student-fare-preview" style="margin-top:14px">
+<div>
+<div class="preview-label"><i data-lucide="graduation-cap"></i> Student Fares (Auto Calculated)</div>
+<div class="preview-sub">50% discount applied</div>
+</div>
+<div style="text-align:right">
+<div style="font-size:14px;font-weight:700;color:#15803D;margin-bottom:4px"><i data-lucide="bus"></i> Local: <span id="localStudentPreview">₹0</span></div>
+<div style="font-size:14px;font-weight:700;color:#15803D"><i data-lucide="zap"></i> Express: <span id="expressStudentPreview">₹0</span></div>
+</div>
+</div>
+</div>
+<p id="routeFormError" style="display:none;color:#DC2626;font-size:13px;background:#FEF2F2;padding:10px 14px;border-radius:8px;border:1px solid #FECACA;margin-top:8px"></p>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+<button onclick="closeRouteForm()" class="btn btn-secondary btn-md">Cancel</button>
+<button onclick="saveRoute()" class="btn btn-primary btn-md"><i data-lucide="save"></i> Save Route</button>
+</div>
+<datalist id="cityList">
+<option value="Surat"><option value="Navsari"><option value="Bharuch"><option value="Songadh">
+<option value="Tapi"><option value="Vyara"><option value="Bardoli"><option value="Valsad">
+<option value="Ankleshwar"><option value="Ahmedabad"><option value="Vadodara"><option value="Rajkot"><option value="Gandhinagar">
+</datalist>
+</div>
+
+<!-- Table -->
+<div class="admin-table-card" style="animation: fadeSlideUp 400ms 200ms ease-out both;">
+<div class="admin-table-header">
+<h3>All Routes</h3>
+<span id="routeCount" style="font-size:13px;color:var(--text-muted)">6 routes</span>
+</div>
+<table class="admin-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Route ID</th>
+<th>From <i data-lucide="arrow-right" style="width:14px;height:14px;vertical-align:middle"></i> To</th>
+<th>Distance</th>
+<th><i data-lucide="bus" style="width:14px;height:14px;vertical-align:middle"></i> Local Fare</th>
+<th><i data-lucide="zap" style="width:14px;height:14px;vertical-align:middle"></i> Express Fare</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="routeTableBody"></tbody>
+</table>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../assets/js/admin-routes.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital Pass - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item active">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">My Digital Pass</h1>
+            <p class="topbar-subtitle">Show this pass to conductor for verification</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="badge badge-approved">● Active</span>
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h2>My Digital Pass</h2>
+            <p>Show this pass to conductor for verification</p>
+          </div>
+          <span class="badge badge-approved" id="headerStatusBadge">● Active</span>
+        </div>
+
+        <!-- SHOW PASS LAYOUT -->
+        <div class="show-pass-layout">
+          <!-- LEFT COLUMN - DIGITAL PASS CARD -->
+          <div>
+            <div class="pass-card-full" id="passCardFull">
+              <!-- EXPIRED OVERLAY -->
+              <div class="expired-overlay" id="expiredOverlay">
+                <div class="expired-text">
+                  <h2>EXPIRED</h2>
+                  <p style="margin-bottom: 16px;">Please renew your pass</p>
+                  <a href="renew-pass.html" class="btn btn-danger btn-md">Renew Now →</a>
+                </div>
+              </div>
+
+              <!-- PASS HEADER -->
+              <div class="pass-card-header">
+                <div class="pass-org-name"><i data-lucide="bus" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> BUSPASS PRO</div>
+                <div class="pass-status-pill active" id="statusPill">
+                  <span class="status-pulse"></span>
+                  <span id="statusText">ACTIVE</span>
+                </div>
+              </div>
+
+              <!-- PASSENGER INFO -->
+              <div class="pass-passenger-row">
+                <div class="pass-photo-circle" id="passPhoto"><i data-lucide="user" style="width:28px;height:28px;color:white"></i></div>
+                <div>
+                  <div class="pass-passenger-name" id="passName">Rahul Sharma</div>
+                  <div class="pass-passenger-type" id="passType">Student Pass</div>
+                  <div class="pass-passenger-college" id="passCollege"><i data-lucide="graduation-cap" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> SVNIT Surat</div>
+                </div>
+              </div>
+
+              <!-- ROUTE DISPLAY -->
+              <div class="pass-route-display">
+                <div style="text-align: center;">
+                  <div class="pass-route-city" id="passFrom">Surat</div>
+                  <small style="font-size: 10px; color: rgba(255,255,255,0.5);">Origin</small>
+                </div>
+                <div class="pass-route-arrow">
+                  <div class="pass-route-line"></div>
+                  <div class="pass-bus-type-badge" id="passBusType">EXPRESS</div>
+                </div>
+                <div style="text-align: center;">
+                  <div class="pass-route-city" id="passTo">Songadh</div>
+                  <small style="font-size: 10px; color: rgba(255,255,255,0.5);">Destination</small>
+                </div>
+              </div>
+
+              <!-- PASS DETAILS -->
+              <div class="pass-details-row">
+                <div class="pass-detail-box">
+                  <label>Pass Type</label>
+                  <span id="passCategory">Student</span>
+                </div>
+                <div class="pass-detail-box">
+                  <label>Duration</label>
+                  <span id="passDuration">3 Months</span>
+                </div>
+                <div class="pass-detail-box">
+                  <label>Issue Date</label>
+                  <span id="passIssueDate">10 Jan 2025</span>
+                </div>
+              </div>
+
+              <!-- PASS BOTTOM (VALIDITY + QR) -->
+              <div class="pass-bottom-row">
+                <div class="pass-validity-info">
+                  <label>VALID PERIOD</label>
+                  <div class="pass-valid-from-to" id="passValidity">1 Feb – 30 Apr 2025</div>
+                  <div class="pass-days-remaining days-safe" id="daysRemaining">47 days remaining</div>
+                </div>
+                <div class="pass-qr-box">
+                  <div id="passQRCode" style="width: 180px; height: 180px;"></div>
+                  <p>SCAN TO VERIFY</p>
+                </div>
+              </div>
+
+              <!-- PASS ID BAR -->
+              <div class="pass-id-bar">
+                <div class="pass-id-text" id="passIdText">BP-2025-00842</div>
+                <div class="pass-id-barcode">
+                  <span style="height: 16px;"></span>
+                  <span style="height: 24px;"></span>
+                  <span style="height: 12px;"></span>
+                  <span style="height: 20px;"></span>
+                  <span style="height: 16px;"></span>
+                  <span style="height: 24px;"></span>
+                  <span style="height: 14px;"></span>
+                  <span style="height: 22px;"></span>
+                  <span style="height: 18px;"></span>
+                  <span style="height: 16px;"></span>
+                  <span style="height: 20px;"></span>
+                  <span style="height: 24px;"></span>
+                  <span style="height: 12px;"></span>
+                  <span style="height: 18px;"></span>
+                  <span style="height: 22px;"></span>
+                  <span style="height: 16px;"></span>
+                  <span style="height: 20px;"></span>
+                  <span style="height: 14px;"></span>
+                  <span style="height: 24px;"></span>
+                  <span style="height: 16px;"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASS ACTIONS -->
+            <div class="pass-actions">
+              <button class="btn btn-primary btn-md" onclick="downloadPass()"><i data-lucide="download" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Download Pass</button>
+              <button class="btn btn-secondary btn-md" onclick="printPass()"><i data-lucide="printer" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Print Pass</button>
+              <button class="btn btn-secondary btn-md" onclick="sharePass()"><i data-lucide="share-2" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Share</button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div>
+            <!-- PASS INFO CARD -->
+            <div class="pass-info-card">
+              <div class="pass-info-header">
+                <h3>Pass Information</h3>
+              </div>
+              <div class="pass-info-body">
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Pass ID</div>
+                  <div class="pass-info-value" style="font-family: monospace;" id="infoPassId">BP-2025-00842</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Passenger</div>
+                  <div class="pass-info-value" id="infoPassenger">Rahul Sharma</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Route</div>
+                  <div class="pass-info-value" id="infoRoute">Surat → Songadh</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Bus Type</div>
+                  <div class="pass-info-value">
+                    <span id="infoBusType">Express</span>
+                    <span class="badge badge-approved" style="margin-left: 8px;">Active</span>
+                  </div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Valid From</div>
+                  <div class="pass-info-value" id="infoValidFrom">1 Mar 2026</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Valid To</div>
+                  <div class="pass-info-value" id="infoValidTo">31 May 2026</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Amount Paid</div>
+                  <div class="pass-info-value" id="infoAmount">₹945</div>
+                </div>
+                <div class="pass-info-row">
+                  <div class="pass-info-label">Pass Type</div>
+                  <div class="pass-info-value" id="infoPassType">Student (30% discount)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VALIDITY PROGRESS -->
+            <div class="validity-progress-wrap">
+              <div class="pass-info-header" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E5E7EB;">
+                <h3 style="font-size: 15px; font-weight: 700;">Pass Validity</h3>
+                <div style="display: flex; gap: 16px; font-size: 12px; color: #6B7280;">
+                  <span id="validityStart">1 Mar 2026</span>
+                  <span id="validityEnd">31 May 2026</span>
+                </div>
+              </div>
+              <div style="padding: 20px 24px;">
+                <div class="validity-bar-track">
+                  <div class="validity-bar-fill" id="validityBar" style="width: 48%;"></div>
+                </div>
+                <div style="text-align: center; margin-top: 12px;">
+                  <strong id="validityPercent" style="font-size: 18px; color: #111827;">48%</strong>
+                  <span style="font-size: 13px; color: #6B7280;"> of pass duration used</span>
+                </div>
+                <div style="text-align: center; margin-top: 12px;">
+                  <span class="pass-days-remaining days-safe" id="validityDaysText">calculating...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- USAGE TIPS -->
+            <div class="usage-tips">
+              <h4 style="font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 16px;">How to Use</h4>
+              
+              <div class="tip-item">
+                <div class="tip-icon"><i data-lucide="smartphone" style="width:20px;height:20px;color:#2563EB"></i></div>
+                <div class="tip-text">
+                  <strong>Show to Conductor</strong>
+                  <span>Open this page and show QR code for scanning</span>
+                </div>
+              </div>
+
+              <div class="tip-item">
+                <div class="tip-icon"><i data-lucide="download" style="width:20px;height:20px;color:#2563EB"></i></div>
+                <div class="tip-text">
+                  <strong>Download for Offline</strong>
+                  <span>Save pass as image for use without internet</span>
+                </div>
+              </div>
+
+              <div class="tip-item">
+                <div class="tip-icon"><i data-lucide="refresh-cw" style="width:20px;height:20px;color:#2563EB"></i></div>
+                <div class="tip-text">
+                  <strong>Renew Before Expiry</strong>
+                  <span>Renew 7 days before expiry to avoid gaps</span>
+                </div>
+              </div>
+
+              <div class="tip-item">
+                <div class="tip-icon"><i data-lucide="lock" style="width:20px;height:20px;color:#2563EB"></i></div>
+                <div class="tip-text">
+                  <strong>Keep Pass Safe</strong>
+                  <span>Do not share your QR code with others</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../assets/js/show-pass.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

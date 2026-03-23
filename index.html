@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusPass Pro - Smart Bus Pass Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <div style="width:38px;height:38px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:22px;height:22px;color:white;stroke-width:2"></i></div>
+      <div>
+        <div style="font-size:17px;font-weight:800;color:white;line-height:1.1;letter-spacing:-0.3px">BusPass Pro</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.55);font-weight:500;letter-spacing:0.3px">Smart Pass Portal</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="user/login.html" class="nav-btn nav-btn-login">Login</a>
+      <a href="user/register.html" class="nav-btn nav-btn-apply">Apply Now <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;margin-left:4px"></i></a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it Works</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="user/login.html">Login</a>
+    <a href="user/register.html">Apply Now</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <i data-lucide="graduation-cap" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i>Trusted by 10,000+ Students
+        </div>
+
+        <h1 class="hero-title">
+          Smart <span class="highlight">Bus Pass</span><br>
+          Management<br>
+          System
+        </h1>
+
+        <p class="hero-subtitle">
+          Apply online, track your application status in real-time, and travel hassle-free with your secure digital QR bus pass.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="user/register.html" class="btn btn-white">
+            <i data-lucide="ticket" style="width:18px;height:18px;vertical-align:middle;margin-right:8px"></i>Apply for Pass <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;margin-left:6px"></i>
+          </a>
+          <a href="user/login.html" class="btn btn-outline">
+            Login to Dashboard
+          </a>
+        </div>
+
+        <div class="trust-badges">
+          <div class="trust-badge"><i data-lucide="check-circle" style="width:16px;height:16px;color:#16A34A;vertical-align:middle;margin-right:6px"></i>Instant OTP Verify</div>
+          <div class="trust-badge"><i data-lucide="check-circle" style="width:16px;height:16px;color:#16A34A;vertical-align:middle;margin-right:6px"></i>Digital QR Pass</div>
+          <div class="trust-badge"><i data-lucide="check-circle" style="width:16px;height:16px;color:#16A34A;vertical-align:middle;margin-right:6px"></i>Student Discount</div>
+        </div>
+      </div>
+
+      <div class="pass-mockup">
+        <div class="glass-card">
+          <div class="pass-top">
+            <div class="pass-brand"><i data-lucide="bus" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> BUSPASS PRO</div>
+            <div class="status-badge">● ACTIVE</div>
+          </div>
+
+          <div class="pass-user">
+            <div class="user-photo"><i data-lucide="graduation-cap" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+            <div class="user-info">
+              <h3>Rahul Sharma</h3>
+              <div class="pass-id">BP-2025-00842</div>
+            </div>
+          </div>
+
+          <div class="pass-route"><i data-lucide="bus" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Surat <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Songadh</div>
+
+          <div class="pass-divider"></div>
+
+          <div class="pass-details">
+            <div class="detail-item">
+              <label>Type</label>
+              <span>Student</span>
+            </div>
+            <div class="detail-item">
+              <label>Bus</label>
+              <span>Express</span>
+            </div>
+            <div class="detail-item">
+              <label>Duration</label>
+              <span>3 Months</span>
+            </div>
+          </div>
+
+          <div class="pass-footer">
+            <div class="pass-validity">
+              <label style="font-size: 10px; color: rgba(255,255,255,0.5);">VALID PERIOD</label>
+              <span>Jan 2025 – Mar 2025</span>
+            </div>
+            <div class="qr-box">
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-badge floating-badge-1">
+          <div class="floating-badge-icon"><i data-lucide="check-circle" style="width:16px;height:16px;color:#16A34A;vertical-align:middle;flex-shrink:0"></i></div>
+          <div class="floating-badge-text">
+            <h4>Pass Active</h4>
+            <p>Valid till Mar 2025</p>
+          </div>
+        </div>
+
+        <div class="floating-badge floating-badge-2">
+          <div class="floating-badge-icon"><i data-lucide="graduation-cap" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i></div>
+          <div class="floating-badge-text">
+            <h4>30% Discount</h4>
+            <p>Student benefit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">10,000+</div>
+        <div class="stat-label"><i data-lucide="graduation-cap" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Students & Passengers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label"><i data-lucide="bus" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Active Routes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">99%</div>
+        <div class="stat-label"><i data-lucide="zap" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Uptime Guaranteed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label"><i data-lucide="clock" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Customer Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features section-animate" id="features">
+    <div class="section-header">
+      <div class="section-tag"><i data-lucide="sparkles" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Why Choose BusPass?</div>
+      <h2 class="section-title">Everything You Need, In One Place</h2>
+      <p class="section-subtitle">
+        From application to renewal, we've streamlined every step of your bus pass journey.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon blue"><i data-lucide="rocket" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="feature-title">Fast Application</h3>
+        <p class="feature-desc">
+          Complete your bus pass application in under 5 minutes from anywhere.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon green"><i data-lucide="smartphone" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="feature-title">Digital QR Pass</h3>
+        <p class="feature-desc">
+          Scannable QR pass on your phone. Show to conductor — no paper needed.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon yellow"><i data-lucide="refresh-cw" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="feature-title">Easy Renewal</h3>
+        <p class="feature-desc">
+          Renew your pass before expiry with just one click from your dashboard.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon red"><i data-lucide="shield-check" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="feature-title">Secure & Transparent</h3>
+        <p class="feature-desc">
+          Admin verified payments. Every step tracked and visible to you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section class="how-it-works section-animate" id="how-it-works">
+    <div class="section-header">
+      <div class="section-tag"><i data-lucide="clipboard-list" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        Get your digital bus pass in 4 easy steps. No hassle, no paperwork.
+      </p>
+    </div>
+
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-circle blue"><i data-lucide="lock" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="step-title">Register & Verify</h3>
+        <p class="step-desc">Create account, verify email with OTP</p>
+      </div>
+
+      <div class="step">
+        <div class="step-circle purple"><i data-lucide="file-text" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="step-title">Apply for Pass</h3>
+        <p class="step-desc">Fill form, choose route & duration</p>
+      </div>
+
+      <div class="step">
+        <div class="step-circle amber"><i data-lucide="check-circle" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="step-title">Admin Approval</h3>
+        <p class="step-desc">Admin reviews in 24 hours</p>
+      </div>
+
+      <div class="step">
+        <div class="step-circle green"><i data-lucide="ticket" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i></div>
+        <h3 class="step-title">Pay & Get Pass</h3>
+        <p class="step-desc">Pay, get digital QR pass instantly</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="testimonials section-animate" id="reviews">
+    <div class="section-header">
+      <div class="section-tag"><i data-lucide="message-circle" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> What Users Say</div>
+      <h2 class="section-title">Trusted by Thousands</h2>
+      <p class="section-subtitle">
+        See what students and passengers are saying about BusPass Pro.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          Getting my bus pass used to take days of standing in line. With BusPass, I applied online and had my pass approved in hours!
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar blue">R</div>
+          <div class="author-info">
+            <div class="stars">★★★★★</div>
+            <h4>Rahul Sharma</h4>
+            <p>Engineering Student, Surat</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          The student discount is amazing — 30% off just by uploading my college ID. The QR pass works perfectly with conductors!
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar pink">P</div>
+          <div class="author-info">
+            <div class="stars">★★★★★</div>
+            <h4>Priya Mehta</h4>
+            <p>Commerce Student, Ahmedabad</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          Renewal is so easy now. One click and my pass is renewed. No need to visit any office. Saved me so much time!
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar green">A</div>
+          <div class="author-info">
+            <div class="stars">★★★★★</div>
+            <h4>Arjun Patel</h4>
+            <p>Daily Passenger, Surat–Songadh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq section-animate" id="faq">
+    <div class="section-header">
+      <div class="section-tag"><i data-lucide="help-circle" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How long does approval take?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Within 24 hours on working days. You get notified when status changes.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I get a student discount?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes! 30% off for students. Select Student type and upload your college ID.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I renew my pass online?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes, directly from your dashboard with one click before or after expiry.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What if payment screenshot is rejected?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          You can re-upload from payment page without restarting the application.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How does conductor verify my pass?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Conductor scans your QR code. System verifies instantly and shows your details.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section section-animate">
+    <div class="cta-content">
+      <div class="cta-badge"><i data-lucide="rocket" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Get Started Today</div>
+      <h2 class="cta-title">Ready to Get Your Digital Bus Pass?</h2>
+      <p class="cta-subtitle">
+        Join 10,000+ students and passengers who travel smarter with BusPass Pro.
+      </p>
+      <div class="cta-buttons">
+        <a href="user/register.html" class="btn btn-white">
+          <i data-lucide="ticket" style="width:18px;height:18px;vertical-align:middle;margin-right:8px"></i> Apply for Pass Now
+        </a>
+        <a href="user/login.html" class="btn btn-outline">
+          Login to Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <h2><i data-lucide="bus" style="width:24px;height:24px;vertical-align:middle;flex-shrink:0"></i> BusPass Pro</h2>
+        </div>
+        <p class="footer-desc">
+          Smart digital bus pass management system for students and passengers. Apply online, track status, and travel hassle-free.
+        </p>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><i data-lucide="mail" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> support@buspass.in</div>
+          <div class="footer-contact-item"><i data-lucide="phone" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> +91 98765 43210</div>
+          <div class="footer-contact-item"><i data-lucide="map-pin" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Surat, Gujarat, India</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Quick Links</h3>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it Works</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Portal</h3>
+        <div class="footer-links">
+          <a href="user/register.html">Apply for Pass</a>
+          <a href="user/login.html">Passenger Login</a>
+          <a href="conductor/login.html">Conductor Login</a>
+          <a href="admin/login.html">Admin Login</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Support</h3>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="social-icons">
+          <a href="#" class="social-icon">𝕏</a>
+          <a href="#" class="social-icon">in</a>
+          <a href="#" class="social-icon">f</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2025 BusPass Pro Management System. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if(typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+  <script>
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.section-animate').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

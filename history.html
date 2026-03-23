@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>History — Conductor</title>
+<link rel="stylesheet" href="../assets/css/conductor.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<!-- Header -->
+<div class="c-header">
+<div class="c-header-top">
+<div class="c-header-brand">
+<div class="c-header-logo"><i data-lucide="clipboard-list" style="color:white"></i></div>
+<div>
+<div class="c-header-title">Scan History</div>
+<div class="c-header-sub">Your scan records</div>
+</div>
+</div>
+<button onclick="exportCSV()" style="background:rgba(255,255,255,.15);border:none;border-radius:10px;padding:8px 14px;color:white;font-size:12px;font-weight:700;cursor:pointer"><i data-lucide="upload" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"></i>Export</button>
+</div>
+<!-- Search -->
+<div style="position:relative">
+<input type="text" id="historySearch" placeholder="Search by name or pass ID..." oninput="filterHistory()" style="width:100%;padding:10px 16px 10px 36px;border-radius:12px;border:none;background:rgba(255,255,255,.15);color:white;font-size:13px;outline:none;font-family:inherit">
+<span style="position:absolute;left:12px;top:10px;display:flex;align-items:center"><i data-lucide="search" style="width:14px;height:14px;color:rgba(255,255,255,.7)"></i></span>
+</div>
+</div>
+
+<!-- Content -->
+<div class="c-content">
+<!-- Summary Bar -->
+<div style="background:white;border-radius:14px;padding:14px 16px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<div style="text-align:center">
+<div style="font-size:20px;font-weight:800;color:#1E3A5F" id="hTotalScans">48</div>
+<div style="font-size:11px;color:#6B7280;font-weight:600">Total</div>
+</div>
+<div style="text-align:center">
+<div style="font-size:20px;font-weight:800;color:#16A34A" id="hValidScans">42</div>
+<div style="font-size:11px;color:#6B7280;font-weight:600">Valid</div>
+</div>
+<div style="text-align:center">
+<div style="font-size:20px;font-weight:800;color:#DC2626" id="hInvalidScans">6</div>
+<div style="font-size:11px;color:#6B7280;font-weight:600">Invalid</div>
+</div>
+<div style="text-align:center">
+<div style="font-size:20px;font-weight:800;color:#F59E0B" id="hTodayScans">12</div>
+<div style="font-size:11px;color:#6B7280;font-weight:600">Today</div>
+</div>
+</div>
+
+<!-- Filter Tabs -->
+<div class="filter-tabs">
+<button class="filter-tab active" onclick="setFilter('all',this)">All</button>
+<button class="filter-tab" onclick="setFilter('valid',this)"><i data-lucide="check-circle" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"></i>Valid</button>
+<button class="filter-tab" onclick="setFilter('invalid',this)"><i data-lucide="x-circle" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"></i>Invalid</button>
+<button class="filter-tab" onclick="setFilter('today',this)"><i data-lucide="calendar" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"></i>Today</button>
+</div>
+
+<!-- Date Filter -->
+<div style="display:flex;gap:8px;margin-bottom:16px;align-items:center">
+<input type="date" id="dateFilter" onchange="filterHistory()" style="flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:13px;font-family:inherit;background:white;color:var(--text-dark);outline:none">
+<button onclick="clearDate()" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;background:white;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer">Clear</button>
+</div>
+
+<!-- History List -->
+<div id="historyList" style="margin-bottom:80px"></div>
+</div>
+
+<!-- Detail Modal -->
+<div class="history-modal-overlay" id="detailModal" onclick="closeModal(event)">
+<div class="history-modal">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<div>
+<div class="history-modal-title" id="modalDate"></div>
+<div class="history-modal-sub" id="modalSub"></div>
+</div>
+<button onclick="closeDetailModal()" style="background:#F3F4F6;border:none;border-radius:10px;width:32px;height:32px;font-size:16px;cursor:pointer">×</button>
+</div>
+<div id="modalScanList"></div>
+</div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="c-bottom-nav">
+<a href="dashboard.html" class="c-nav-item">
+<span class="c-nav-icon"><i data-lucide="home"></i></span>
+Home
+</a>
+<a href="scan.html" class="c-nav-item scan-btn">
+<div class="c-nav-scan-circle"><i data-lucide="camera"></i></div>
+</a>
+<a href="history.html" class="c-nav-item active">
+<span class="c-nav-icon"><i data-lucide="clipboard-list"></i></span>
+History
+</a>
+<a href="profile.html" class="c-nav-item">
+<span class="c-nav-icon"><i data-lucide="user"></i></span>
+Profile
+</a>
+</nav>
+
+<div class="c-toast-container" id="toastContainer"></div>
+<script src="../assets/js/conductor-history.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+</script>
+</body>
+</html>

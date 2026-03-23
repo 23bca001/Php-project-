@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Users — BusPass Pro Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ADMIN SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-brand-icon"><i data-lucide="shield"></i></div>
+      <div class="admin-brand-text">
+        <h2>BusPass Pro</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="admin-nav-label">OVERVIEW</div>
+      <a href="dashboard.html" class="admin-nav-item">
+        <span><i data-lucide="home"></i></span><span>Dashboard</span>
+      </a>
+
+      <div class="admin-nav-label">MANAGEMENT</div>
+      <a href="applications.html" class="admin-nav-item">
+        <span><i data-lucide="clipboard-list"></i></span><span>Applications</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+      <a href="users.html" class="admin-nav-item active">
+        <span><i data-lucide="users"></i></span><span>Users</span>
+      </a>
+      <a href="payments.html" class="admin-nav-item">
+        <span><i data-lucide="dollar-sign"></i></span><span>Payments</span>
+        <span class="admin-nav-badge">3</span>
+      </a>
+      <a href="passes.html" class="admin-nav-item">
+        <span><i data-lucide="ticket"></i></span><span>Bus Passes</span>
+      </a>
+
+      <div class="admin-nav-label">SETTINGS</div>
+      <a href="routes.html" class="admin-nav-item">
+        <span><i data-lucide="map"></i></span><span>Routes</span>
+      </a>
+      <a href="conductors.html" class="admin-nav-item">
+        <span><i data-lucide="bus"></i></span><span>Conductors</span>
+      </a>
+      <a href="scan-logs.html" class="admin-nav-item">
+        <span><i data-lucide="bar-chart-2"></i></span><span>Scan Logs</span>
+      </a>
+      <a href="settings.html" class="admin-nav-item">
+        <span><i data-lucide="settings"></i></span><span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" class="admin-nav-item" style="color:rgba(255,100,100,.8)">
+        <span><i data-lucide="log-out"></i></span><span>Logout</span>
+      </a>
+      <div class="admin-user">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-user-name">Admin</div>
+          <div class="admin-user-role">Super Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="admin-topbar-left">
+          <h2>Users</h2>
+          <p>Manage registered users</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button class="btn btn-primary btn-md" onclick="exportUsers()">
+          <i data-lucide="download"></i> Export Users
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE BODY -->
+    <main class="page-body">
+
+      <!-- Stats -->
+      <div class="admin-stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="admin-stat-card blue" style="animation: fadeSlideUp 350ms 50ms ease-out both;">
+          <div class="admin-stat-icon" style="background:#EFF6FF"><i data-lucide="users"></i></div>
+          <div class="admin-stat-value">24</div>
+          <div class="admin-stat-label">TOTAL USERS</div>
+          <div class="admin-stat-change up">↑ 12 this month</div>
+        </div>
+        <div class="admin-stat-card green" style="animation: fadeSlideUp 350ms 100ms ease-out both;">
+          <div class="admin-stat-icon" style="background:#F0FDF4"><i data-lucide="check-circle"></i></div>
+          <div class="admin-stat-value">18</div>
+          <div class="admin-stat-label">ACTIVE USERS</div>
+          <div class="admin-stat-change up">↑ 8 this week</div>
+        </div>
+        <div class="admin-stat-card orange" style="animation: fadeSlideUp 350ms 150ms ease-out both;">
+          <div class="admin-stat-icon" style="background:#FFF7ED"><i data-lucide="graduation-cap"></i></div>
+          <div class="admin-stat-value">15</div>
+          <div class="admin-stat-label">STUDENTS</div>
+          <div class="admin-stat-change">62% of total</div>
+        </div>
+        <div class="admin-stat-card red" style="animation: fadeSlideUp 350ms 200ms ease-out both;">
+          <div class="admin-stat-icon" style="background:#FEF2F2"><i data-lucide="ban"></i></div>
+          <div class="admin-stat-value">2</div>
+          <div class="admin-stat-label">BLOCKED</div>
+          <div class="admin-stat-change down"><i data-lucide="alert-triangle"></i> Review needed</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" style="animation: fadeSlideUp 350ms 100ms ease-out both;">
+        <div class="admin-filter-tabs">
+          <div class="admin-filter-tab active" onclick="filterUsers('all',event)">
+            All <span class="admin-filter-tab-count">5</span>
+          </div>
+          <div class="admin-filter-tab" onclick="filterUsers('active',event)">
+            <i data-lucide="check-circle"></i> Active <span class="admin-filter-tab-count">4</span>
+          </div>
+          <div class="admin-filter-tab" onclick="filterUsers('student',event)">
+            <i data-lucide="graduation-cap"></i> Student <span class="admin-filter-tab-count">4</span>
+          </div>
+          <div class="admin-filter-tab" onclick="filterUsers('passenger',event)">
+            <i data-lucide="user"></i> Passenger <span class="admin-filter-tab-count">1</span>
+          </div>
+          <div class="admin-filter-tab" onclick="filterUsers('blocked',event)">
+            <i data-lucide="ban"></i> Blocked <span class="admin-filter-tab-count">1</span>
+          </div>
+        </div>
+        <div class="filter-bar-row">
+          <input id="userSearch" class="input" style="max-width:260px"
+            placeholder="Search name, email..." oninput="searchUsers()">
+          <select id="userSort" class="input" style="max-width:180px" onchange="sortUsers()">
+            <option>Newest First</option>
+            <option>Name A-Z</option>
+            <option>Name Z-A</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="resetUserFilters()">
+            <i data-lucide="refresh-cw"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="admin-table-card" style="animation: fadeSlideUp 400ms 200ms ease-out both;">
+        <div class="admin-table-header">
+          <h3>All Users</h3>
+          <span id="userCount" style="font-size:13px;color:var(--text-muted)">5 users</span>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Mobile</th>
+              <th>Type</th>
+              <th>Pass Status</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- USER MODAL -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i data-lucide="user"></i> User Profile</h3>
+      <button class="modal-close" onclick="closeUserModal()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-user-section">
+        <div class="modal-user-avatar" id="modalUserAvatar">R</div>
+        <div class="modal-user-details">
+          <h5 id="modalUserName">Rahul Sharma</h5>
+          <p id="modalUserEmail">rahul@gmail.com</p>
+          <div class="modal-user-badges">
+            <span class="badge badge-approved" id="modalUserTypeBadge">Student</span>
+            <span class="badge badge-approved" id="modalUserStatusBadge">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receipt-row">
+        <div class="receipt-label">User ID</div>
+        <div class="receipt-value highlight" id="modalUserIdText">USR-001</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">Mobile</div>
+        <div class="receipt-value" id="modalUserMobile">9876543210</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">Gender</div>
+        <div class="receipt-value" id="modalUserGender">Male</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">Date of Birth</div>
+        <div class="receipt-value" id="modalUserDob">15 May 2003</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">City</div>
+        <div class="receipt-value" id="modalUserCity">Surat</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">Member Since</div>
+        <div class="receipt-value" id="modalUserJoined">Jan 2025</div>
+      </div>
+      <div class="receipt-row">
+        <div class="receipt-label">Address</div>
+        <div class="receipt-value" id="modalUserAddress">123 Ring Road, Surat</div>
+      </div>
+
+      <div class="receipt-section" id="modalUserStudentSection" style="display:none">
+        <div class="receipt-section-title">Student Information</div>
+        <div class="receipt-row">
+          <div class="receipt-label">College</div>
+          <div class="receipt-value" id="modalUserCollege">SVNIT Surat</div>
+        </div>
+        <div class="receipt-row">
+          <div class="receipt-label">Student ID</div>
+          <div class="receipt-value" id="modalUserStudentId">21CE001</div>
+        </div>
+        <div class="receipt-row">
+          <div class="receipt-label">Course</div>
+          <div class="receipt-value" id="modalUserCourse">B.Tech CSE</div>
+        </div>
+        <div class="receipt-row">
+          <div class="receipt-label">Year</div>
+          <div class="receipt-value" id="modalUserYear">3rd Year</div>
+        </div>
+      </div>
+
+      <div class="receipt-section">
+        <div class="receipt-section-title">Pass History</div>
+        <div id="modalUserPassHistory">
+          <div class="pass-history-item">
+            <div class="pass-history-info">
+              <h6>BP-2025-001</h6>
+              <p>Surat → Songadh | 1 Mar - 31 May 2026</p>
+            </div>
+            <div class="pass-history-status">
+              <span class="badge badge-verified">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-md" onclick="closeUserModal()">Close</button>
+      <button class="btn btn-danger btn-md" id="modalUserBlockBtn" onclick="toggleBlockFromModal()">
+        <i data-lucide="ban"></i> Block User
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/admin-users.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

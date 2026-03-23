@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item active">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">Transactions</h1>
+            <p class="topbar-subtitle">Complete payment history</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h2>Transactions</h2>
+            <p>Complete payment history</p>
+          </div>
+          <button class="btn btn-secondary btn-md" onclick="exportTransactions()"><i data-lucide="download" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Export</button>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="txn-summary-grid">
+          <div class="txn-summary-card blue">
+            <div class="txn-summary-amount" id="totalPaid">₹1,575</div>
+            <div class="txn-summary-label">Total Paid</div>
+            <small style="font-size: 11px; color: #9CA3AF;">All time</small>
+          </div>
+
+          <div class="txn-summary-card green">
+            <div class="txn-summary-amount" id="successCount">3</div>
+            <div class="txn-summary-label">Successful Payments</div>
+            <small style="font-size: 11px; color: #9CA3AF;">Verified by admin</small>
+          </div>
+
+          <div class="txn-summary-card orange">
+            <div class="txn-summary-amount" id="totalSaved">₹405</div>
+            <div class="txn-summary-label">Total Saved</div>
+            <small style="font-size: 11px; color: #9CA3AF;">Student discount</small>
+          </div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="txn-filter-bar">
+          <input type="text" class="input" style="max-width: 220px;" placeholder="Search by Pass ID..." id="txnSearch" oninput="filterTransactions()">
+          
+          <select class="input" style="max-width: 160px;" id="txnStatus" onchange="filterTransactions()">
+            <option value="">All Status</option>
+            <option value="verified">Verified</option>
+            <option value="pending">Pending</option>
+            <option value="rejected">Rejected</option>
+          </select>
+
+          <select class="input" style="max-width: 160px;" id="txnDate" onchange="filterTransactions()">
+            <option value="">All Time</option>
+            <option value="month">This Month</option>
+            <option value="3months">Last 3 Months</option>
+            <option value="year">This Year</option>
+          </select>
+
+          <button class="btn btn-secondary btn-sm" onclick="resetFilters()"><i data-lucide="rotate-ccw" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Reset</button>
+        </div>
+
+        <!-- TRANSACTION TABLE -->
+        <div class="txn-table-card">
+          <div class="txn-table-header">
+            <h3>Payment History</h3>
+            <span id="txnCount" style="font-size: 13px; color: #6B7280;">3 transactions</span>
+          </div>
+
+          <table class="txn-table" id="txnTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Transaction ID</th>
+                <th>Pass ID</th>
+                <th>Route</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="txnTableBody">
+              <!-- Rendered by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        <!-- RECEIPT DETAIL (inline, shown on "Receipt" click) -->
+        <div id="receiptPanel" style="display:none; background:white; border-radius:16px; border:1px solid #E5E7EB; overflow:hidden; margin-top:24px; max-width:520px;">
+          <div style="background: linear-gradient(135deg, #1E3A5F, #2563EB); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="color: white; font-size: 16px; font-weight: 700;"><i data-lucide="receipt" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> Payment Receipt</h3>
+            <button onclick="closeReceipt()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer; padding: 0; line-height: 1;">×</button>
+          </div>
+          <div style="padding: 24px;" id="receiptBody">
+            <div style="text-align: center; padding-bottom: 16px; border-bottom: 2px dashed #E5E7EB; margin-bottom: 16px;">
+              <div style="margin-bottom: 8px;"><i data-lucide="bus" style="width:32px;height:32px;color:#2563EB;vertical-align:middle;flex-shrink:0"></i></div>
+              <h4 style="font-size: 16px; font-weight: 700; color: #111827;">BusPass Pro</h4>
+              <p style="font-size: 12px; color: #6B7280;">Payment Receipt</p>
+            </div>
+            <div id="receiptRows"></div>
+            <div style="border-top: 2px dashed #E5E7EB; padding-top: 14px; margin-top: 4px; display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 15px;">Amount Paid</strong>
+              <strong id="receiptTotal" style="font-size: 22px; font-weight: 800; color: #2563EB;">₹945</strong>
+            </div>
+            <div style="text-align: center; margin-top: 16px;">
+              <span id="receiptStatus" class="badge badge-approved"><i data-lucide="check" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Verified</span>
+            </div>
+          </div>
+          <div style="padding: 16px 24px; border-top: 1px solid #E5E7EB; display: flex; gap: 10px; justify-content: flex-end;">
+            <button onclick="printReceipt()" class="btn btn-secondary btn-md"><i data-lucide="printer" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Print</button>
+            <button onclick="closeReceipt()" class="btn btn-primary btn-md">Close</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- RECEIPT MODAL -->
+  <div class="receipt-modal-overlay" id="receiptModal">
+    <div class="receipt-modal-box">
+      <div class="receipt-modal-header">
+        <div class="receipt-modal-title">
+          <i data-lucide="receipt" style="width:18px;height:18px"></i>
+          Payment Receipt
+        </div>
+        <button class="receipt-modal-close" onclick="closeReceiptModal()">×</button>
+      </div>
+      <div class="receipt-modal-body">
+        <!-- Receipt content will be inserted here -->
+        <div id="modalReceiptContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/transactions.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

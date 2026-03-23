@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Settings — BusPass Pro Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ADMIN SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-brand-icon"><i data-lucide="shield"></i></div>
+      <div class="admin-brand-text">
+        <h2>BusPass Pro</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="admin-nav-label">OVERVIEW</div>
+      <a href="dashboard.html" class="admin-nav-item">
+        <span><i data-lucide="home"></i></span><span>Dashboard</span>
+      </a>
+
+      <div class="admin-nav-label">MANAGEMENT</div>
+      <a href="applications.html" class="admin-nav-item">
+        <span><i data-lucide="clipboard-list"></i></span><span>Applications</span>
+        <span class="admin-nav-badge">5</span>
+      </a>
+      <a href="users.html" class="admin-nav-item">
+        <span><i data-lucide="users"></i></span><span>Users</span>
+      </a>
+      <a href="payments.html" class="admin-nav-item">
+        <span><i data-lucide="dollar-sign"></i></span><span>Payments</span>
+        <span class="admin-nav-badge">3</span>
+      </a>
+      <a href="passes.html" class="admin-nav-item">
+        <span><i data-lucide="ticket"></i></span><span>Bus Passes</span>
+      </a>
+
+      <div class="admin-nav-label">SETTINGS</div>
+      <a href="routes.html" class="admin-nav-item">
+        <span><i data-lucide="map"></i></span><span>Routes</span>
+      </a>
+      <a href="conductors.html" class="admin-nav-item">
+        <span><i data-lucide="bus"></i></span><span>Conductors</span>
+      </a>
+      <a href="scan-logs.html" class="admin-nav-item">
+        <span><i data-lucide="bar-chart-2"></i></span><span>Scan Logs</span>
+      </a>
+      <a href="settings.html" class="admin-nav-item active">
+        <span><i data-lucide="settings"></i></span><span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="../index.html" class="admin-nav-item" style="color:rgba(255,100,100,.8)">
+        <span><i data-lucide="log-out"></i></span><span>Logout</span>
+      </a>
+      <div class="admin-user">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-user-name">Admin</div>
+          <div class="admin-user-role">Super Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="admin-topbar-left">
+          <h2>Settings</h2>
+          <p>System configuration</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE BODY -->
+    <main class="page-body">
+
+<div class="settings-layout">
+<!-- Left Menu -->
+<div class="settings-menu" style="animation: fadeSlideUp 350ms 50ms ease-out both;">
+<div class="settings-menu-title">Configuration</div>
+<div class="settings-menu-item active" onclick="showSection('general', this)">
+<span class="settings-menu-icon"><i data-lucide="settings"></i></span>General
+</div>
+<div class="settings-menu-item" onclick="showSection('fare', this)">
+<span class="settings-menu-icon"><i data-lucide="graduation-cap"></i></span>Fare & Discount
+</div>
+<div class="settings-menu-item" onclick="showSection('notifications', this)">
+<span class="settings-menu-icon"><i data-lucide="bell"></i></span>Notifications
+</div>
+<div class="settings-menu-item" onclick="showSection('profile', this)">
+<span class="settings-menu-icon"><i data-lucide="user"></i></span>Admin Profile
+</div>
+<div class="settings-menu-item" onclick="showSection('security', this)">
+<span class="settings-menu-icon"><i data-lucide="lock"></i></span>Security
+</div>
+</div>
+
+<!-- Right Content -->
+<div class="settings-content">
+<!-- General -->
+
+<div class="settings-card active" id="section-general" style="animation: fadeSlideUp 350ms 100ms ease-out both;">
+<div class="settings-card-header">
+<h3><i data-lucide="settings"></i> General Settings</h3>
+<p>Basic system configuration</p>
+</div>
+<div class="settings-card-body">
+<div class="settings-field">
+<label>Application Name</label>
+<input type="text" id="appName" class="input" value="BusPass Pro">
+<p class="settings-field-desc">Shown on all pages and emails sent to users.</p>
+</div>
+<div class="settings-field">
+<label>Contact Email</label>
+<input type="email" id="contactEmail" class="input" value="admin@buspasspro.com">
+<p class="settings-field-desc">Users can contact on this email for support.</p>
+</div>
+<div class="settings-field">
+<label>Contact Phone</label>
+<input type="text" id="contactPhone" class="input" value="9876543210">
+</div>
+<div class="settings-field">
+<label>Address</label>
+<input type="text" id="appAddress" class="input" value="Surat, Gujarat">
+</div>
+</div>
+<div class="settings-card-footer">
+<button onclick="saveGeneral()" class="btn btn-primary btn-md"><i data-lucide="save"></i> Save Changes</button>
+</div>
+</div>
+
+<!-- Fare & Discount -->
+<div class="settings-card" id="section-fare" style="animation: fadeSlideUp 350ms 150ms ease-out both;">
+<div class="settings-card-header">
+<h3><i data-lucide="graduation-cap"></i> Fare & Discount</h3>
+<p>Student discount and fare configuration</p>
+</div>
+<div class="settings-card-body">
+<div class="settings-field">
+<label>Student Discount (%)</label>
+<input type="number" id="studentDiscount" class="input" value="50" min="0" max="100" oninput="updateDiscountPreview()">
+<p class="settings-field-desc">Applied to all routes automatically. Change here reflects everywhere.</p>
+<div class="discount-preview">
+<div class="discount-preview-item">
+<div class="dp-label"><i data-lucide="user"></i> Passenger</div>
+<div class="dp-amount" style="color:#2563EB">₹380</div>
+</div>
+<div class="discount-preview-arrow">→</div>
+<div class="discount-preview-item">
+<div class="dp-label"><i data-lucide="graduation-cap"></i> Student</div>
+<div class="dp-amount" id="discountPreviewAmt" style="color:#16A34A">₹190</div>
+</div>
+<div class="discount-preview-item">
+<div class="dp-label"><i data-lucide="dollar-sign"></i> You Save</div>
+<div class="dp-amount" id="discountSaveAmt" style="color:#DC2626">₹190</div>
+</div>
+</div>
+</div>
+<div class="settings-field" style="margin-top:20px">
+<label>Minimum Fare (₹)</label>
+<input type="number" id="minFare" class="input" value="50" min="0">
+<p class="settings-field-desc">No route fare can be set below this amount.</p>
+</div>
+</div>
+<div class="settings-card-footer">
+<button onclick="saveFare()" class="btn btn-primary btn-md"><i data-lucide="save"></i> Save Changes</button>
+</div>
+</div>
+
+<!-- Notifications -->
+<div class="settings-card" id="section-notifications" style="animation: fadeSlideUp 350ms 200ms ease-out both;">
+<div class="settings-card-header">
+<h3><i data-lucide="bell"></i> Notifications</h3>
+<p>Auto notification settings for users</p>
+</div>
+<div class="settings-card-body">
+<!-- Registration -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#2563EB;margin:0 0 12px"><i data-lucide="user"></i> Registration</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Welcome Notification</h4>
+<p>Send welcome message when user registers</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyWelcome" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Application -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#2563EB;margin:16px 0 12px"><i data-lucide="clipboard-list"></i> Application</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Application Submitted</h4>
+<p>Confirm receipt of application to user</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyAppSubmitted" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Application Approved</h4>
+<p>Notify user when application is approved</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyApproval" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Application Rejected</h4>
+<p>Notify user with rejection reason</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyRejection" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Payment -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#2563EB;margin:16px 0 12px"><i data-lucide="dollar-sign"></i> Payment</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Payment Pending Reminder</h4>
+<p>Remind user to complete payment after applying</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPaymentPending" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Payment Screenshot Received</h4>
+<p>Confirm screenshot received, verification in progress</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPaymentReceived" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Payment Verified</h4>
+<p>Notify user when payment is confirmed</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPayment" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Payment Rejected</h4>
+<p>Notify user with rejection reason and next steps</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPaymentRejected" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Pass -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#2563EB;margin:16px 0 12px"><i data-lucide="ticket"></i> Pass</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Pass Issued</h4>
+<p>Notify user when pass is generated and ready</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPassIssued" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Pass Expiry Reminder</h4>
+<p>Remind user before pass expires</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyExpiry" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="settings-field" style="padding:12px 0">
+<label>Remind Before (Days)</label>
+<input type="number" id="expiryDays" class="input" value="7" min="1" max="30">
+<p class="settings-field-desc">Send reminder X days before pass expires.</p>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Pass Expired</h4>
+<p>Notify user when pass has expired</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPassExpired" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Pass Revoked</h4>
+<p>Notify user when admin revokes their pass</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyPassRevoked" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Renewal -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#2563EB;margin:16px 0 12px"><i data-lucide="refresh-cw"></i> Renewal</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Renewal Reminder</h4>
+<p>Remind user to renew pass before it expires</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifyRenewal" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Divider -->
+<div style="height:1px;background:var(--border);margin:24px 0"></div>
+<!-- Admin Alerts -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#DC2626;margin:0 0 8px"><i data-lucide="user-check"></i> Admin Alerts</p>
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">Notifications received by admin</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>New Application</h4>
+<p>Alert on new application submitted by user</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="adminNotifyApp" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Payment Screenshot</h4>
+<p>Alert when user uploads payment screenshot</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="adminNotifyPayment" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Pass Expiring This Week</h4>
+<p>Weekly summary of expiring passes</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="adminNotifyExpiry" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Invalid Scan Detected</h4>
+<p>Alert on every invalid QR scan by conductor</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="adminNotifyScan" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Conductor Login Alert</h4>
+<p>Alert when conductor logs into panel</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="adminNotifyConductor" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- Divider -->
+<div style="height:1px;background:var(--border);margin:24px 0"></div>
+<!-- Conductor Notifications -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#7C3AED;margin:0 0 8px"><i data-lucide="bus"></i> Conductor Notifications</p>
+<p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">Notifications sent to conductors from admin</p>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Route Changed</h4>
+<p>Alert when admin reassigns route</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="conductorNotifyRoute" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Shift Changed</h4>
+<p>Alert when admin updates shift timing</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="conductorNotifyShift" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Account Blocked</h4>
+<p>Notify when admin blocks account</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="conductorNotifyBlocked" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Account Unblocked</h4>
+<p>Notify when admin restores access</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="conductorNotifyUnblocked" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<h4>Shift Reminder</h4>
+<p>Remind 30 min before shift starts</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="conductorNotifyReminder" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+</div>
+<div class="settings-card-footer">
+<button onclick="saveNotifications()" class="btn btn-primary btn-md"><i data-lucide="save"></i> Save Changes</button>
+</div>
+</div>
+
+<!-- Admin Profile -->
+<div class="settings-card" id="section-profile" style="animation: fadeSlideUp 350ms 250ms ease-out both;">
+<div class="settings-card-header">
+<h3><i data-lucide="user"></i> Admin Profile</h3>
+<p>Update your personal info</p>
+</div>
+<div class="settings-card-body">
+<div class="settings-field-row">
+<div class="settings-field">
+<label>Full Name</label>
+<input type="text" id="adminName" class="input" value="Super Admin">
+</div>
+<div class="settings-field">
+<label>Email</label>
+<input type="email" id="adminEmail" class="input" value="admin@buspasspro.com">
+</div>
+</div>
+<div class="settings-field-row" style="margin-top:16px">
+<div class="settings-field">
+<label>Mobile</label>
+<input type="text" id="adminMobile" class="input" value="9876543210">
+</div>
+<div class="settings-field">
+<label>Role</label>
+<input type="text" class="input" value="Super Admin" disabled style="background:#F9FAFB;color:#6B7280;cursor:not-allowed">
+</div>
+</div>
+</div>
+<div class="settings-card-footer">
+<button onclick="saveProfile()" class="btn btn-primary btn-md"><i data-lucide="save"></i> Save Profile</button>
+</div>
+</div>
+
+<!-- Security -->
+<div class="settings-card" id="section-security" style="animation: fadeSlideUp 350ms 300ms ease-out both;">
+<div class="settings-card-header">
+<h3><i data-lucide="lock"></i> Security</h3>
+<p>Change your admin password</p>
+</div>
+<div class="settings-card-body">
+<div class="settings-field">
+<label>Current Password</label>
+<input type="password" id="currentPass" class="input" placeholder="Enter current password">
+</div>
+<div class="settings-field">
+<label>New Password</label>
+<input type="password" id="newPass" class="input" placeholder="Min 6 characters">
+</div>
+<div class="settings-field">
+<label>Confirm New Password</label>
+<input type="password" id="confirmPass" class="input" placeholder="Repeat new password">
+</div>
+<p id="securityError" style="display:none;color:#DC2626;font-size:13px;background:#FEF2F2;padding:10px 14px;border-radius:8px;border:1px solid #FECACA"></p>
+</div>
+<div class="settings-card-footer">
+<button onclick="changePassword()" class="btn btn-primary btn-md"><i data-lucide="lock"></i> Change Password</button>
+</div>
+</div>
+
+<!-- System Info -->
+<div class="settings-card active" id="section-sysinfo" style="display:block">
+<div class="settings-card-header">
+<h3><i data-lucide="info"></i> System Information</h3>
+<p>Application details</p>
+</div>
+<div class="settings-card-body">
+<div class="system-info-grid">
+<div class="system-info-item">
+<label>Version</label>
+<span>1.0.0</span>
+</div>
+<div class="system-info-item">
+<label>Environment</label>
+<span>Development</span>
+</div>
+<div class="system-info-item">
+<label>Database</label>
+<span>MySQL 8.0</span>
+</div>
+<div class="system-info-item">
+<label>PHP Version</label>
+<span>8.2.0</span>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../assets/js/admin-settings.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

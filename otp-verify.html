@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    @keyframes spin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div style="width:46px;height:46px;background:#2563EB;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:26px;height:26px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:22px;font-weight:800;color:white;line-height:1.1;letter-spacing:-0.5px">BusPass Pro</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:0.3px">Smart Bus Pass System</div>
+        </div>
+      </div>
+
+      <div class="left-content">
+        <div class="envelope-icon"><i data-lucide="mail" style="width:48px;height:48px;color:white;vertical-align:middle;flex-shrink:0"></i></div>
+        <h1 class="left-heading">Check Your Email</h1>
+        <p class="left-subtitle">We've sent a 6-digit verification code</p>
+
+        <div class="info-card">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <strong class="otp-email" style="font-size: 15px;">your@email.com</strong>
+          </div>
+          <div style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 16px;">
+            Valid for 1 minute only
+          </div>
+          <div class="info-card-item">
+            <span class="icon"><i data-lucide="check" style="width:16px;height:16px;color:white;vertical-align:middle;flex-shrink:0"></i></span>
+            <span>Check spam folder too</span>
+          </div>
+          <div class="info-card-item">
+            <span class="icon"><i data-lucide="check" style="width:16px;height:16px;color:white;vertical-align:middle;flex-shrink:0"></i></span>
+            <span>OTP is 6 digits only</span>
+          </div>
+          <div class="info-card-item">
+            <span class="icon"><i data-lucide="check" style="width:16px;height:16px;color:white;vertical-align:middle;flex-shrink:0"></i></span>
+            <span>Never share your OTP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="left-bottom">
+        Need help?
+        <a href="#">Contact Support</a>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="mobile-logo">
+        <i data-lucide="bus" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i> BusPass
+      </div>
+
+      <a href="register.html" class="back-link">
+        <i data-lucide="arrow-left" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Back to Register
+      </a>
+
+      <div class="otp-card">
+        <div class="otp-icon-circle"><i data-lucide="shield-check" style="width:24px;height:24px;color:white;vertical-align:middle;flex-shrink:0"></i></div>
+        
+        <h2 class="otp-title">Verify Your Email</h2>
+        <p class="otp-subtitle">
+          Code sent to<br>
+          <strong class="otp-email">your@email.com</strong>
+        </p>
+        <div style="display:flex;justify-content:center;margin:6px 0">
+          <a href="register.html" class="edit-email-btn"><i data-lucide="pencil" style="width:13px;height:13px"></i>Edit</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- OTP Boxes -->
+        <div class="otp-boxes">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-wrap">
+          <div class="timer-circle">
+            <svg width="88" height="88">
+              <circle class="timer-bg" cx="44" cy="44" r="36"></circle>
+              <circle class="timer-ring timer-blue" cx="44" cy="44" r="36"></circle>
+            </svg>
+            <div class="timer-text">01:00</div>
+          </div>
+          <p class="timer-label">OTP expires in</p>
+        </div>
+
+        <!-- Expired Banner -->
+        <div class="otp-expired-banner">
+          <span><i data-lucide="clock" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0"></i></span>
+          <span>OTP Expired! Request a new one.</span>
+        </div>
+
+        <!-- Resend Section -->
+        <div class="resend-section">
+          <p>Didn't receive the code?</p>
+          <button id="resendBtn" class="btn btn-secondary btn-md" style="width: 100%;" onclick="resetTimer()" disabled>
+            Resend OTP (01:00)
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Success Banner -->
+        <div class="otp-success-banner">
+          <div class="icon"><i data-lucide="check-circle" style="width:48px;height:48px;color:#16A34A;vertical-align:middle;flex-shrink:0"></i></div>
+          <h3>Email Verified Successfully!</h3>
+          <p>Redirecting to login...</p>
+        </div>
+
+        <!-- Verify Button -->
+        <button id="verifyBtn" class="btn btn-primary btn-lg btn-disabled" style="width: 100%;" onclick="verifyOTP()" disabled>
+          Verify & Continue <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+        </button>
+
+        <!-- Attempts Text -->
+        <p class="attempts-text" id="attemptsText">3 attempts remaining</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/otp.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if(typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

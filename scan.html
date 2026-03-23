@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Scan — Conductor</title>
+    <link rel="stylesheet" href="../assets/css/conductor.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="c-header">
+        <div class="c-header-top">
+            <div class="c-header-brand">
+                <div class="c-header-logo"><i data-lucide="camera" style="color:white"></i></div>
+                <div>
+                    <div class="c-header-title">Scan Pass</div>
+                    <div class="c-header-sub">Verify passenger pass</div>
+                </div>
+            </div>
+            <div
+                style="font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-weight:600">
+                CON-001</div>
+        </div>
+        <!-- Tabs -->
+        <div
+            style="display:flex;gap:4px;background:rgba(0,0,0,.2);border-radius:12px;padding:4px;position:relative;z-index:50">
+            <button id="tab-qr" class="scan-tab active" onclick="switchTab('qr')"><i data-lucide="camera" style="width:16px;height:16px;vertical-align:middle;margin-right:5px"></i>QR Scan</button>
+            <button id="tab-manual" class="scan-tab" onclick="switchTab('manual')"><i data-lucide="keyboard" style="width:16px;height:16px;vertical-align:middle;margin-right:5px"></i>Pass ID</button>
+            <button id="tab-search" class="scan-tab" onclick="switchTab('search')"><i data-lucide="search" style="width:16px;height:16px;vertical-align:middle;margin-right:5px"></i>Search</button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="c-content">
+        <!-- QR Tab -->
+        <div id="panel-qr" class="scan-panel">
+            <!-- Scanner Box -->
+            <div
+                style="background:white;border-radius:24px;padding:28px 20px;text-align:center;border:1px solid var(--border);margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)">
+                <!-- QR Frame -->
+                <div style="position:relative;width:220px;height:220px;margin:0 auto 24px;cursor:pointer"
+                    onclick="openCamera()">
+                    <!-- Corner borders -->
+                    <div
+                        style="position:absolute;top:0;left:0;width:36px;height:36px;border-top:4px solid #1E3A5F;border-left:4px solid #1E3A5F;border-radius:4px 0 0 0">
+                    </div>
+                    <div
+                        style="position:absolute;top:0;right:0;width:36px;height:36px;border-top:4px solid #1E3A5F;border-right:4px solid #1E3A5F;border-radius:0 4px 0 0">
+                    </div>
+                    <div
+                        style="position:absolute;bottom:0;left:0;width:36px;height:36px;border-bottom:4px solid #1E3A5F;border-left:4px solid #1E3A5F;border-radius:0 0 0 4px">
+                    </div>
+                    <div
+                        style="position:absolute;bottom:0;right:0;width:36px;height:36px;border-bottom:4px solid #1E3A5F;border-right:4px solid #1E3A5F;border-radius:0 0 4px 0">
+                    </div>
+                    <!-- Center content -->
+                    <div
+                        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:160px;height:160px;background:#F0F4F8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+                        <!-- QR Icon SVG -->
+                        <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="7" height="7" rx="1" stroke="#1E3A5F" stroke-width="2" />
+                            <rect x="5" y="5" width="3" height="3" fill="#1E3A5F" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" stroke="#1E3A5F" stroke-width="2" />
+                            <rect x="16" y="5" width="3" height="3" fill="#1E3A5F" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" stroke="#1E3A5F" stroke-width="2" />
+                            <rect x="5" y="16" width="3" height="3" fill="#1E3A5F" />
+                            <line x1="14" y1="14" x2="14" y2="14.01" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="17" y1="14" x2="17" y2="17" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="14" y1="17" x2="17" y2="17" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="20" y1="14" x2="20" y2="14.01" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="20" y1="17" x2="20" y2="20" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="17" y1="20" x2="20" y2="20" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="14" y1="20" x2="14" y2="20.01" stroke="#1E3A5F" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <p style="font-size:11px;color:#1E3A5F;font-weight:700">TAP TO SCAN</p>
+                    </div>
+                    <!-- Scan line animation -->
+                    <div id="scanLine"
+                        style="position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,#2563EB,transparent);animation:scanAnim 2s linear infinite;top:20px">
+                    </div>
+                </div>
+
+                <p style="font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:6px">QR Code Scanner</p>
+                <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6">Point camera at
+                    passenger's QR code to verify pass</p>
+
+                <!-- Centered Camera Button -->
+                <button onclick="openCamera()"
+                    style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#1E3A5F,#2563EB);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 4px 20px rgba(37,99,235,.4);transition:transform .2s"
+                    onmousedown="this.style.transform='scale(.95)'" onmouseup="this.style.transform='scale(1)'">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"
+                            stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="12" cy="13" r="4" stroke="white" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+            <div style="height:10px"></div>
+        </div>
+
+        <!-- Manual Tab -->
+        <div id="panel-manual" class="scan-panel" style="display:none">
+            <div class="c-card">
+                <div class="c-card-header"><i data-lucide="keyboard" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i>Enter Pass ID Manually</div>
+                <div class="c-card-body">
+                    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Type the pass ID printed on
+                        passenger's pass</p>
+                    <input type="text" id="manualPassId" class="c-input" placeholder="e.g. BP-2025-001"
+                        style="margin-bottom:12px;text-transform:uppercase"
+                        oninput="this.value=this.value.toUpperCase()"
+                        onkeypress="if(event.key==='Enter')checkManualPass()">
+                    <button class="c-btn-primary" onclick="checkManualPass()"><i data-lucide="search" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i>Check Pass</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="panel-search" class="scan-panel" style="display:none">
+            <div class="c-card" style="margin-bottom:12px">
+                <div class="c-card-header"><i data-lucide="search" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i>Search Passenger</div>
+                <div class="c-card-body">
+                    <input type="text" id="searchInput" class="c-input" placeholder="Name or mobile..."
+                        style="margin-bottom:12px" oninput="searchPassenger()">
+                </div>
+            </div>
+            <div id="searchResults"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen"
+            style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+            <div id="resultCard"
+                style="background:white;border-radius:24px;padding:32px 24px;width:100%;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+                <div id="resultIcon" style="margin-bottom:16px;display:flex;justify-content:center"></div>
+                <div id="resultStatus" style="font-size:22px;font-weight:800;margin-bottom:20px"></div>
+                <div id="resultAvatar"
+                    style="width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:white">
+                </div>
+                <p id="resultName" style="font-size:18px;font-weight:800;color:#111827;margin-bottom:4px"></p>
+                <p id="resultPassId" style="font-size:13px;font-family:monospace;color:#6B7280;margin-bottom:16px"></p>
+                <div id="resultDetails"
+                    style="background:#F8FAFC;border-radius:12px;padding:14px;margin-bottom:20px;text-align:left"></div>
+                <p id="resultReason"
+                    style="display:none;font-size:14px;color:#DC2626;background:#FEF2F2;padding:10px 14px;border-radius:10px;margin-bottom:16px;font-weight:600">
+                </p>
+                <button class="c-btn-primary" onclick="closeResult()" style="margin-bottom:10px"><i data-lucide="check-circle" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i>Done — Scan Next</button>
+                <button class="c-btn-secondary" onclick="closeResult()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="c-bottom-nav">
+        <a href="dashboard.html" class="c-nav-item">
+            <span class="c-nav-icon"><i data-lucide="home"></i></span>
+            Home
+        </a>
+        <a href="scan.html" class="c-nav-item scan-btn active">
+            <div class="c-nav-scan-circle"><i data-lucide="camera"></i></div>
+        </a>
+        <a href="history.html" class="c-nav-item">
+            <span class="c-nav-icon"><i data-lucide="clipboard-list"></i></span>
+            History
+        </a>
+        <a href="profile.html" class="c-nav-item">
+            <span class="c-nav-icon"><i data-lucide="user"></i></span>
+            Profile
+        </a>
+    </nav>
+
+    <div class="c-toast-container" id="toastContainer"></div>
+    <script src="../assets/js/conductor-scan.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    </script>
+</body>
+
+</html>

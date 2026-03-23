@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Payment - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">Complete Payment</h1>
+            <p class="topbar-subtitle">Pay to activate your bus pass</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <a href="status.html" style="font-size: 13px; color: #2563EB; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px;">
+              ← Back to Status
+            </a>
+            <h2>Complete Payment</h2>
+            <p>Pay to activate your bus pass</p>
+          </div>
+          <span class="badge badge-pending"><i data-lucide="hourglass" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Payment Pending</span>
+        </div>
+
+        <!-- PAYMENT FORM -->
+        <div id="paymentForm">
+          <!-- PAYMENT INSTRUCTIONS -->
+          <div class="payment-instructions">
+            <h4 style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 20px;">How to Pay</h4>
+            
+            <div class="instruction-step">
+              <div class="instruction-num">1</div>
+              <div class="instruction-text">
+                <strong>Copy UPI ID below</strong>
+                <span>Use any UPI app — GPay, PhonePe, Paytm, or your bank app</span>
+              </div>
+            </div>
+
+            <div class="instruction-step">
+              <div class="instruction-num">2</div>
+              <div class="instruction-text">
+                <strong>Make the exact payment</strong>
+                <span>Pay the exact amount shown. Wrong amount may cause delay.</span>
+              </div>
+            </div>
+
+            <div class="instruction-step">
+              <div class="instruction-num">3</div>
+              <div class="instruction-text">
+                <strong>Take a screenshot</strong>
+                <span>Screenshot must show amount, date, time and transaction ID</span>
+              </div>
+            </div>
+
+            <div class="instruction-step">
+              <div class="instruction-num">4</div>
+              <div class="instruction-text">
+                <strong>Upload screenshot below</strong>
+                <span>Admin will verify within 2-4 hours and activate your pass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAIN PAYMENT LAYOUT -->
+          <div class="payment-layout">
+            <!-- LEFT COLUMN -->
+            <div>
+              <!-- UPI PAYMENT BOX -->
+              <div class="upi-box">
+                <p style="font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 8px; text-align: center;">Scan to Pay</p>
+                <div id="upiQRCode" style="width: 200px; height: 200px; margin: 16px auto;"></div>
+                <div style="text-align: center; margin: 16px 0;">
+                  <p style="font-size: 13px; font-weight: 600; color: #6B7280; margin-bottom: 4px;">AMOUNT TO PAY</p>
+                  <p style="font-size: 28px; font-weight: 800; color: #111827; margin: 8px 0;" id="qrAmount">₹140</p>
+                  <p style="font-size: 12px; color: #16A34A;"><i data-lucide="check" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0;color:#16A34A"></i> Auto-fills in app</p>
+                </div>
+                <button class="upi-copy-btn" id="copyUpiBtn" onclick="copyUPI()" style="width: 100%; margin-top: 12px;"><i data-lucide="clipboard" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Copy UPI ID</button>
+                <div style="display: flex; justify-content: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                  <span style="font-size: 20px;color:#16A34A" title="Google Pay"><i data-lucide="smartphone" style="width:20px;height:20px"></i></span>
+                  <span style="font-size: 20px;color:#5F3DC4" title="PhonePe"><i data-lucide="smartphone" style="width:20px;height:20px"></i></span>
+                  <span style="font-size: 20px;color:#2563EB" title="Paytm"><i data-lucide="smartphone" style="width:20px;height:20px"></i></span>
+                  <span style="font-size: 20px;color:#F97316" title="BHIM"><i data-lucide="smartphone" style="width:20px;height:20px"></i></span>
+                </div>
+              </div>
+
+              <!-- UPLOAD SECTION -->
+              <div class="upload-section">
+                <div class="upload-section-header">
+                  <h3>Upload Payment Screenshot</h3>
+                  <p>Attach proof of your payment</p>
+                </div>
+
+                <div class="upload-body">
+                  <div class="upload-area" id="uploadArea" onclick="document.getElementById('screenshotInput').click()">
+                    <span class="upload-icon"><i data-lucide="camera" style="width:32px;height:32px;color:#2563EB"></i></span>
+                    <div class="upload-title">Click to upload screenshot</div>
+                    <div class="upload-subtitle">or drag and drop here</div>
+                    <div class="upload-formats">
+                      <span class="format-badge">JPG</span>
+                      <span class="format-badge">PNG</span>
+                      <span class="format-badge">PDF</span>
+                      <span class="format-badge">Max 5MB</span>
+                    </div>
+                  </div>
+
+                  <input type="file" id="screenshotInput" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(this)">
+
+                  <!-- FILE PREVIEW -->
+                  <div class="file-preview" id="filePreview">
+                    <div class="file-preview-thumb" id="previewThumb">
+                      <img id="previewImg" alt="Preview" style="display: none;">
+                      <span id="pdfIcon" style="font-size: 32px; display: none;"><i data-lucide="file-text" style="width:32px;height:32px;color:#DC2626"></i></span>
+                    </div>
+                    <div class="file-preview-info">
+                      <div class="file-preview-name" id="fileName">filename.jpg</div>
+                      <div class="file-preview-size" id="fileSize">2.5 MB</div>
+                    </div>
+                    <button class="file-remove-btn" onclick="removeFile()">✕</button>
+                  </div>
+
+                  <button class="btn btn-primary btn-lg btn-full btn-disabled" id="submitPaymentBtn" disabled style="margin-top: 20px;" onclick="submitPayment()">
+                    Submit Payment <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+                  </button>
+
+                  <p class="body-sm text-muted" style="text-align: center; margin-top: 12px;">
+                    <i data-lucide="lock" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Your payment screenshot is securely reviewed by admin only
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+              <!-- PASS DETAILS CARD -->
+              <div class="locked-card">
+                <div class="locked-card-header">
+                  <h3>Pass Details</h3>
+                  <div class="locked-badge"><i data-lucide="lock" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Amount Locked</div>
+                </div>
+
+                <div class="locked-body">
+                  <div class="locked-row">
+                    <div class="locked-row-label">Pass ID</div>
+                    <div class="locked-row-value" id="passId">BP-2025-00756</div>
+                  </div>
+
+                  <div class="locked-row">
+                    <div class="locked-row-label">Route</div>
+                    <div class="locked-row-value" id="passRoute">Surat → Navsari</div>
+                  </div>
+
+                  <div class="locked-row">
+                    <div class="locked-row-label">Bus Type</div>
+                    <div class="locked-row-value" id="passBusType">Local</div>
+                  </div>
+
+                  <div class="locked-row">
+                    <div class="locked-row-label">Duration</div>
+                    <div class="locked-row-value" id="passDuration">1 Month</div>
+                  </div>
+
+                  <div class="locked-row">
+                    <div class="locked-row-label">Valid Period</div>
+                    <div class="locked-row-value" id="passValidPeriod">1 Jan 2025 – 31 Jan 2025</div>
+                  </div>
+
+                  <div class="locked-row">
+                    <div class="locked-row-label">Pass Type</div>
+                    <div class="locked-row-value" id="passType">Student</div>
+                  </div>
+
+                  <div class="locked-total">
+                    <div class="locked-total-label">Amount to Pay</div>
+                    <div class="locked-total-amount" id="passAmount">₹140</div>
+                  </div>
+
+                  <div class="locked-note">
+                    <i data-lucide="lock" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> This amount is fixed and cannot be modified
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT SUCCESS SCREEN -->
+        <div class="payment-success" id="paymentSuccess">
+          <div style="background: white; border-radius: 16px; padding: 40px; max-width: 520px; margin: 0 auto; border: 1px solid #E5E7EB;">
+            <div class="payment-success-icon"><i data-lucide="check-circle" style="width:64px;height:64px;color:#16A34A"></i></div>
+            <h2 style="font-size: 24px; font-weight: 700; color: #16A34A; margin-bottom: 8px;">Payment Submitted!</h2>
+            <p style="font-size: 14px; color: #6B7280; margin-bottom: 24px;">Your payment screenshot has been submitted successfully.</p>
+
+            <div style="background: #F9FAFB; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px;">
+                <span style="color: #6B7280;">Pass ID</span>
+                <span style="font-weight: 600; color: #111827;" id="successPassId">BP-2025-00756</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-top: 1px solid #E5E7EB;">
+                <span style="color: #6B7280;">Amount</span>
+                <span style="font-weight: 600; color: #111827;" id="successAmount">₹140</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-top: 1px solid #E5E7EB;">
+                <span style="color: #6B7280;">Submitted</span>
+                <span style="font-weight: 600; color: #111827;" id="successTime">Today, 10:30 AM</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-top: 1px solid #E5E7EB;">
+                <span style="color: #6B7280;">Status</span>
+                <span class="badge badge-pending">Under Review</span>
+              </div>
+            </div>
+
+            <div style="background: #F0FDF4; border: 1px solid #16A34A; border-radius: 10px; padding: 16px; margin-bottom: 24px;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <span style="font-size: 18px;"><i data-lucide="check-circle" style="width:18px;height:18px;color:#16A34A"></i></span>
+                <span style="font-size: 13px; color: #166534;">Payment screenshot uploaded</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <span style="font-size: 18px;"><i data-lucide="hourglass" style="width:18px;height:18px;color:#6B7280"></i></span>
+                <span style="font-size: 13px; color: #6B7280;">Admin verification (2-4 hours)</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 18px;"><i data-lucide="ticket" style="width:18px;height:18px;color:#6B7280"></i></span>
+                <span style="font-size: 13px; color: #6B7280;">Pass will be activated</span>
+              </div>
+            </div>
+
+            <p class="body-sm text-muted" style="margin-bottom: 24px;">
+              You will receive an email notification once your payment is verified and your pass is activated.
+            </p>
+
+            <div style="display: flex; gap: 12px;">
+              <a href="status.html" class="btn btn-primary btn-md" style="flex: 1;"><i data-lucide="clipboard-list" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Check Status</a>
+              <a href="dashboard.html" class="btn btn-secondary btn-md" style="flex: 1;"><i data-lucide="home" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../assets/js/payment.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

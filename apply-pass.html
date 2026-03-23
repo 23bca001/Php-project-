@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Bus Pass - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ── APPLY-PASS INLINE POLISH ── */
+
+    /* Sidebar brand */
+    .sidebar > a {
+      transition: opacity 0.2s ease;
+      border-radius: 10px;
+    }
+    .sidebar > a:hover { opacity: 0.85; }
+    .sidebar > a > div:first-child {
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+    }
+    .sidebar > a:hover > div:first-child {
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(37,99,235,0.45);
+    }
+
+    /* Logout nav item */
+    .sidebar-footer .nav-item[href*="index"] {
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .sidebar-footer .nav-item[href*="index"]:hover {
+      background: rgba(220,38,38,0.1) !important;
+      transform: translateX(3px);
+    }
+
+    /* Page header entrance */
+    .page-header {
+      animation: fadeUp 0.4s 0.05s both;
+    }
+
+    /* Stepper entrance */
+    .apply-stepper-wrap {
+      animation: fadeUp 0.4s 0.1s both;
+    }
+
+    /* Step title entrance */
+    .step-title-wrap {
+      animation: fadeUp 0.35s 0.15s both;
+    }
+
+    /* Step content entrance */
+    .apply-step-content.active {
+      animation: fadeUp 0.4s 0.18s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Stepper circles spring on active */
+    .apply-step-circle {
+      transition: background 0.25s ease, color 0.25s ease,
+                  transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+    }
+    .apply-step-circle.active {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+    }
+    .apply-step-circle.completed {
+      transform: scale(1.05);
+    }
+
+    /* Step lines smooth fill */
+    .apply-step-line {
+      transition: background 0.4s ease;
+    }
+
+    /* Radio options (gender) */
+    .radio-option {
+      transition: border-color 0.2s ease, background 0.2s ease,
+                  transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.2s ease !important;
+    }
+    .radio-option:not([style*="pointer-events:none"]):hover {
+      border-color: #2563EB !important;
+      background: #EFF6FF !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+    }
+    .radio-option.selected {
+      border-color: #2563EB !important;
+      background: #EFF6FF !important;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    /* Type cards */
+    .type-card {
+      transition: border-color 0.2s ease, background 0.2s ease,
+                  transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+    }
+    .type-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(37,99,235,0.14);
+    }
+    .type-card.selected {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.2);
+    }
+
+    /* Duration cards */
+    .duration-card {
+      transition: border-color 0.2s ease, background 0.2s ease,
+                  transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+    }
+    .duration-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.14);
+    }
+    .duration-card.selected {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37,99,235,0.22);
+    }
+
+    /* Bus toggle buttons */
+    .bus-toggle-btn {
+      transition: background 0.2s ease, color 0.2s ease,
+                  transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bus-toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(37,99,235,0.15);
+    }
+    .bus-toggle-btn.active {
+      box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+    }
+
+    /* File upload areas */
+    .file-upload {
+      transition: border-color 0.2s ease, background 0.2s ease,
+                  transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .file-upload:hover {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37,99,235,0.1);
+    }
+
+    /* Receipt card */
+    .receipt-card {
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .receipt-card:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Receipt rows hover */
+    .receipt-row {
+      transition: background 0.15s ease;
+      border-radius: 6px;
+      padding: 6px 4px;
+      margin: 0 -4px;
+    }
+    .receipt-row:hover { background: rgba(0,0,0,0.03); }
+
+    /* Form nav buttons */
+    .form-nav .btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-nav .btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37,99,235,0.25);
+    }
+    .form-nav .btn-secondary:not(:disabled):hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Success animation */
+    .apply-success {
+      animation: fadeUp 0.5s 0.1s both;
+    }
+    .success-animation {
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .success-animation:hover { transform: scale(1.1) rotate(5deg); }
+
+    /* Pass ID display */
+    .pass-id-display {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .pass-id-display:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item active">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+          <span class="nav-badge">1</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">Apply for Bus Pass</h1>
+            <p class="topbar-subtitle">Complete the form below</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h2>Apply for Bus Pass</h2>
+            <p>Complete the form below to submit your application</p>
+          </div>
+          <span class="badge badge-pending">New Application</span>
+        </div>
+
+        <!-- STEPPER -->
+        <div class="apply-stepper-wrap">
+          <div class="apply-stepper">
+            <div class="apply-step">
+              <div class="apply-step-circle active" id="stepCircle1">1</div>
+              <div class="apply-step-label active" id="stepLabel1">Personal</div>
+            </div>
+            <div class="apply-step-line" id="stepLine1"></div>
+            <div class="apply-step">
+              <div class="apply-step-circle" id="stepCircle2">2</div>
+              <div class="apply-step-label" id="stepLabel2">User Type</div>
+            </div>
+            <div class="apply-step-line" id="stepLine2"></div>
+            <div class="apply-step">
+              <div class="apply-step-circle" id="stepCircle3">3</div>
+              <div class="apply-step-label" id="stepLabel3">Details</div>
+            </div>
+            <div class="apply-step-line" id="stepLine3"></div>
+            <div class="apply-step">
+              <div class="apply-step-circle" id="stepCircle4">4</div>
+              <div class="apply-step-label" id="stepLabel4">Pass Info</div>
+            </div>
+            <div class="apply-step-line" id="stepLine4"></div>
+            <div class="apply-step">
+              <div class="apply-step-circle" id="stepCircle5">5</div>
+              <div class="apply-step-label" id="stepLabel5">Confirm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANIMATED TITLE -->
+        <div class="step-title-wrap" id="stepTitle">
+          <h2 id="stepTitleText">Personal Details</h2>
+          <p id="stepSubtitle">Tell us about yourself</p>
+        </div>
+
+        <!-- STEP 1: Personal Details -->
+        <div id="step-1" class="apply-step-content active">
+          <div class="card card-padded" style="padding: 32px;">
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Full Name <span style="color: #DC2626;">*</span></label>
+                <input type="text" id="fullName" class="input" placeholder="Enter your full name" maxlength="50" onblur="validateApplyField('fullName')" style="padding: 12px 16px; font-size: 14px; border-radius: 10px;">
+                <span id="fullNameError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Mobile Number <span style="color: #DC2626;">*</span></label>
+                <input type="tel" id="applyMobile" class="input" placeholder="10-digit mobile" maxlength="10" disabled onblur="validateApplyField('applyMobile')" style="padding: 12px 16px; font-size: 14px; border-radius: 10px; background: #E9ECEF; border-color: #DEE2E6; color: #ADB5BD; opacity: 1; cursor: not-allowed;">
+                <span id="applyMobileError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Email Address <span style="color: #DC2626;">*</span></label>
+                <input type="email" id="applyEmail" class="input" placeholder="your@email.com" disabled onblur="validateApplyEmailField()" style="padding: 12px 16px; font-size: 14px; border-radius: 10px; background: #E9ECEF; border-color: #DEE2E6; color: #ADB5BD; opacity: 1; cursor: not-allowed;">
+                <div id="applyEmailFeedback" style="font-size:12px;margin-top:4px;min-height:18px;display:flex;align-items:center;gap:4px"></div>
+                <span id="applyEmailError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Date of Birth <span style="color: #DC2626;">*</span></label>
+                <div style="position: relative;">
+                  <input type="date" id="applyDob" class="input" disabled onblur="validateApplyField('applyDob')" style="padding: 12px 40px 12px 16px; font-size: 14px; border-radius: 10px; width: 100%; background: #E9ECEF; border-color: #DEE2E6; color: #ADB5BD; opacity: 1; cursor: not-allowed;">
+                  <i data-lucide="calendar" onclick="document.getElementById('applyDob').showPicker()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: #9CA3AF; cursor: pointer;"></i>
+                </div>
+                <span id="applyDobError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+                <style>
+                  #applyDob::-webkit-calendar-picker-indicator {
+                    display: none;
+                    -webkit-appearance: none;
+                  }
+                  #applyDob::-webkit-inner-spin-button,
+                  #applyDob::-webkit-clear-button {
+                    display: none;
+                    -webkit-appearance: none;
+                  }
+                </style>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Gender <span style="color: #DC2626;">*</span></label>
+                <div class="gender-radio-group" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+                  <label class="radio-option" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid #E5E7EB;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;background:white;opacity:0.5;pointer-events:none" id="genderMaleLabel">
+                    <input type="radio" name="applyGender" value="Male" id="genderMale" disabled style="accent-color:#2563EB;width:16px;height:16px" onchange="selectGender('Male')">
+                    <i data-lucide="user" style="width:16px;height:16px"></i> Male
+                  </label>
+                  <label class="radio-option" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid #E5E7EB;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;background:white;opacity:0.5;pointer-events:none" id="genderFemaleLabel">
+                    <input type="radio" name="applyGender" value="Female" id="genderFemale" disabled style="accent-color:#2563EB;width:16px;height:16px" onchange="selectGender('Female')">
+                    <i data-lucide="user" style="width:16px;height:16px"></i> Female
+                  </label>
+                  <label class="radio-option" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid #E5E7EB;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;background:white;opacity:0.5;pointer-events:none" id="genderOtherLabel">
+                    <input type="radio" name="applyGender" value="Other" id="genderOther" disabled style="accent-color:#2563EB;width:16px;height:16px" onchange="selectGender('Other')">
+                    <i data-lucide="user" style="width:16px;height:16px"></i> Other
+                  </label>
+                </div>
+                <span id="applyGenderError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">City <span style="color: #DC2626;">*</span></label>
+                <input type="text" id="applyCity" class="input" placeholder="Your city" disabled onblur="validateApplyField('applyCity')" style="padding: 12px 16px; font-size: 14px; border-radius: 10px; background: #E9ECEF; border-color: #DEE2E6; color: #ADB5BD; opacity: 1; cursor: not-allowed;">
+                <span id="applyCityError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Residential Address <span style="color: #DC2626;">*</span></label>
+              <textarea id="address" class="input" rows="3" placeholder="Enter your full address" disabled onblur="validateApplyField('address')" style="padding: 12px 16px; font-size: 14px; border-radius: 10px; background: #E9ECEF; border-color: #DEE2E6; color: #ADB5BD; opacity: 1; cursor: not-allowed;"></textarea>
+              <span id="addressError" style="display:none;color:#DC2626;font-size:12px;margin-top:4px"></span>
+            </div>
+
+            <div class="form-nav">
+              <div></div>
+              <button type="button" id="step1Next" class="btn btn-primary btn-lg btn-disabled" disabled>
+                Next: User Type <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: User Type -->
+        <div id="step-2" class="apply-step-content">
+          <div class="card card-padded">
+            <p style="text-align: center; color: #6B7280; margin-bottom: 24px;">Select your category to get the appropriate pass and pricing</p>
+
+            <div class="type-cards-grid">
+              <div class="type-card" id="passengerCard">
+                <span class="type-card-icon"><i data-lucide="briefcase" style="width:32px;height:32px;color:#2563EB"></i></span>
+                <h3 class="type-card-title">Regular Passenger</h3>
+                <p class="type-card-desc">For daily commuters and general passengers</p>
+              </div>
+
+              <div class="type-card" id="studentCard">
+                <span class="type-card-icon"><i data-lucide="graduation-cap" style="width:32px;height:32px;color:#2563EB"></i></span>
+                <h3 class="type-card-title">Student</h3>
+                <p class="type-card-desc">For enrolled students with valid college ID</p>
+                <span class="type-card-badge">30% Discount</span>
+              </div>
+            </div>
+
+            <p id="selectedTypeText" style="display: none; text-align: center; color: #16A34A; font-weight: 600; margin-top: 16px;"></p>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-secondary btn-md" onclick="prevStep()">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Back
+              </button>
+              <button type="button" id="step2Next" class="btn btn-primary btn-lg btn-disabled" disabled>
+                Next: Details <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Additional Details -->
+        <div id="step-3" class="apply-step-content">
+          <div class="card card-padded" style="padding: 32px;">
+            <!-- STUDENT SECTION -->
+            <div id="studentSection" style="display: none;">
+              <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">Student Information</h4>
+              <div style="height: 1px; background: #E5E7EB; margin-bottom: 24px;"></div>
+
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">College / University <span style="color: #DC2626;">*</span></label>
+                  <input type="text" id="collegeName" class="input" placeholder="e.g. SVNIT Surat" oninput="validateStep3()" style="padding: 12px 16px; font-size: 14px;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Student ID Number <span style="color: #DC2626;">*</span></label>
+                  <input type="text" id="studentId" class="input" placeholder="e.g. 21CE001" oninput="validateStep3()" style="padding: 12px 16px; font-size: 14px;">
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Course / Program <span style="color: #DC2626;">*</span></label>
+                  <input type="text" id="course" class="input" placeholder="e.g. B.Tech CSE" oninput="validateStep3()" style="padding: 12px 16px; font-size: 14px;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Current Year <span style="color: #DC2626;">*</span></label>
+                  <select id="year" class="input" onchange="validateStep3()" style="padding: 12px 16px; font-size: 14px;">
+                    <option value="">-- Select Year --</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Student ID Card <span style="color: #DC2626;">*</span></label>
+                <div class="file-upload" id="idUploadArea" onclick="document.getElementById('idInput').click()" style="cursor: pointer;">
+                  <div class="file-upload-icon"><i data-lucide="id-card" style="width:32px;height:32px;color:#2563EB"></i></div>
+                  <p>Upload Student ID Card</p>
+                  <span>JPG, PNG, PDF (max 5MB)</span>
+                </div>
+                <input type="file" id="idInput" style="display: none;" accept="image/*,.pdf" onchange="handleStudentFile('id', this)">
+                <div id="idPreview" style="display: none;"></div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: #111827;">Bonafide Certificate <span style="color: #DC2626;">*</span></label>
+                <div class="file-upload" id="bonafideUploadArea" onclick="document.getElementById('bonafideInput').click()" style="cursor: pointer;">
+                  <div class="file-upload-icon"><i data-lucide="file-text" style="width:32px;height:32px;color:#2563EB"></i></div>
+                  <p>Upload Bonafide Certificate</p>
+                  <span>JPG, PNG, PDF (max 5MB)</span>
+                </div>
+                <input type="file" id="bonafideInput" style="display: none;" accept="image/*,.pdf" onchange="handleStudentFile('bonafide', this)">
+                <div id="bonafidePreview" style="display: none;"></div>
+              </div>
+            </div>
+
+            <!-- PASSENGER SECTION -->
+            <div id="passengerSection" style="display: none;">
+              <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">Additional Information</h4>
+              <div style="height: 1px; background: #E5E7EB; margin-bottom: 20px;"></div>
+
+              <div class="form-group">
+                <label class="label">Profile Photo</label>
+                <div class="file-upload" id="photoUpload">
+                  <div class="file-upload-icon" id="photoIcon"><i data-lucide="camera" style="width:32px;height:32px;color:#2563EB"></i></div>
+                  <div id="photoPreview" style="display: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto;">
+                    <img id="photoPreviewImg" src="" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
+                  </div>
+                  <p>Upload your photo</p>
+                  <span>JPG, PNG (max 2MB)</span>
+                </div>
+                <input type="file" id="photoInput" style="display: none;" accept="image/*">
+              </div>
+
+              <div class="form-group">
+                <label class="label">Purpose of Travel (Optional)</label>
+                <select id="purpose" class="input">
+                  <option value="">-- Select Purpose --</option>
+                  <option value="daily-commute">Daily Commute</option>
+                  <option value="office-work">Office / Work</option>
+                  <option value="medical">Medical</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <p style="font-size: 12px; color: #6B7280; margin-top: 8px;">
+                <i data-lucide="info" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> This is optional but helps us serve you better.
+              </p>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-secondary btn-md" onclick="prevStep()">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Back
+              </button>
+              <button type="button" id="step3Next" class="btn btn-primary btn-lg btn-disabled" disabled onclick="nextStep()">
+                Next: Pass Details <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Pass Details + Receipt -->
+        <div id="step-4" class="apply-step-content">
+          <div class="grid-2">
+            <!-- LEFT: Form -->
+            <div class="card card-padded">
+              <div class="form-group">
+                <label class="label">Select Route <span style="color: #DC2626;">*</span></label>
+                <select id="routeSelect" class="input">
+                  <option value="">-- Select Route --</option>
+                  <option value="surat-songadh">Surat → Songadh</option>
+                  <option value="surat-navsari">Surat → Navsari</option>
+                  <option value="surat-bharuch">Surat → Bharuch</option>
+                  <option value="surat-ankleshwar">Surat → Ankleshwar</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="label">Bus Type <span style="color: #DC2626;">*</span></label>
+                <div class="bus-toggle">
+                  <button type="button" class="bus-toggle-btn active" id="localBtn"><i data-lucide="bus" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Local</button>
+                  <button type="button" class="bus-toggle-btn" id="expressBtn"><i data-lucide="zap" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Express</button>
+                </div>
+                <p style="font-size: 11px; color: #6B7280; margin-top: 8px;">Local: Standard stops | Express: Limited stops, faster</p>
+              </div>
+
+              <div class="form-group">
+                <label class="label">Pass Duration <span style="color: #DC2626;">*</span></label>
+                <div class="duration-grid">
+                  <div class="duration-card" id="duration1">
+                    <div class="duration-card-months">1</div>
+                    <div class="duration-card-label">Month</div>
+                    <div class="duration-card-price" id="price1m">₹---</div>
+                  </div>
+                  <div class="duration-card" id="duration3">
+                    <div class="duration-card-months">3</div>
+                    <div class="duration-card-label">Months</div>
+                    <div class="duration-card-price" id="price3m">₹---</div>
+                  </div>
+                  <div class="duration-card" id="duration6">
+                    <div class="duration-card-months">6</div>
+                    <div class="duration-card-label">Months</div>
+                    <div class="duration-card-price" id="price6m">₹---</div>
+                  </div>
+                  <div class="duration-card" id="duration12">
+                    <div class="duration-card-months">12</div>
+                    <div class="duration-card-label">Months (1 Year)</div>
+                    <div class="duration-card-price" id="price12m">₹---</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="label">Pass Start Date <span style="color: #DC2626;">*</span></label>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="radio" name="startDate" value="current" checked>
+                    <span style="font-size: 13px;" id="currentMonthLabel">● Current Month (Jan 2025)</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="radio" name="startDate" value="next">
+                    <span style="font-size: 13px;" id="nextMonthLabel">○ Next Month (Feb 2025)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Receipt Preview -->
+            <div class="receipt-card">
+              <div class="receipt-top">
+                <h3>Price Breakdown</h3>
+                <p>Auto-calculated based on selection</p>
+              </div>
+              <div class="receipt-body">
+                <div class="receipt-row">
+                  <span class="label">Route</span>
+                  <span class="value" id="rcRoute">---</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="label">Bus Type</span>
+                  <span class="value" id="rcBusType">---</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="label">Duration</span>
+                  <span class="value" id="rcDuration">---</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="label">Base Price</span>
+                  <span class="value" id="rcBase">₹---</span>
+                </div>
+                <div class="receipt-row" id="rcDiscountRow" style="display: none;">
+                  <span class="label">Student Discount (30%)</span>
+                  <span class="value receipt-discount" id="rcDiscount">- ₹---</span>
+                </div>
+              </div>
+              <div class="receipt-total-row">
+                <span class="receipt-total-label">Total Amount</span>
+                <span class="receipt-total-amount" id="rcTotal">₹---</span>
+              </div>
+              <p style="padding: 12px 24px; font-size: 11px; color: #6B7280; text-align: center;">
+                <i data-lucide="lightbulb" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Price updates automatically as you make selections
+              </p>
+            </div>
+          </div>
+
+          <div class="form-nav" style="margin-top: 24px;">
+            <button type="button" class="btn btn-secondary btn-md" onclick="prevStep()">
+              <i data-lucide="arrow-left" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Back
+            </button>
+            <button type="button" id="submitBtn" class="btn btn-primary btn-lg btn-disabled" disabled>
+              Next: Review & Confirm <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Confirmation Receipt -->
+        <div id="step-5" class="apply-step-content">
+          <div class="card card-padded" style="max-width: 580px; margin: 0 auto;">
+            <!-- Receipt Header -->
+            <div class="receipt-top">
+              <div style="margin-bottom: 12px;"><i data-lucide="ticket" style="width:40px;height:40px;color:#2563EB"></i></div>
+              <h3>Application Summary</h3>
+              <p>Review before submitting</p>
+            </div>
+
+            <!-- Applicant Info -->
+            <div style="padding: 24px; border-bottom: 1px solid #E5E7EB;">
+              <div style="display: flex; gap: 16px; align-items: center;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #2563EB, #7C3AED); display: flex; align-items: center; justify-content: center; font-size: 28px; border: 3px solid #EFF6FF; flex-shrink: 0;">
+                  <i data-lucide="user" style="width:32px;height:32px;color:white"></i>
+                </div>
+                <div style="flex: 1;">
+                  <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;" id="rcName">Rahul Sharma</h3>
+                  <p style="margin-bottom: 4px;"><span class="badge badge-approved" id="rcUserType">Student</span></p>
+                  <p style="font-size: 13px; color: #6B7280; margin-bottom: 2px;" id="rcEmail">rahul@gmail.com</p>
+                  <p style="font-size: 13px; color: #6B7280;" id="rcMobile">+91 9876543210</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pass Details -->
+            <div style="padding: 24px; border-bottom: 1px solid #E5E7EB;">
+              <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 16px;">Pass Details</h4>
+              <div class="grid-2" style="gap: 16px;">
+                <div>
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Route</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="rcRoute2">Surat → Songadh</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Bus Type</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="rcBusType2">Express</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Duration</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="rcDuration2">3 Months</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Valid Period</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="rcValidPeriod">Feb 2025 – May 2025</div>
+                </div>
+              </div>
+
+              <!-- Pass Validity Info -->
+              <p style="font-size: 12px; color: #6B7280; margin-top: 12px;" id="rcValidityDays">
+                Valid for 90 days
+              </p>
+
+              <!-- Student Info (if applicable) -->
+              <div id="rcStudentInfo" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                <div class="grid-2" style="gap: 16px;">
+                  <div>
+                    <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">College</div>
+                    <div style="font-size: 14px; font-weight: 600;" id="rcCollege">SVNIT Surat</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Student ID</div>
+                    <div style="font-size: 14px; font-weight: 600;" id="rcStudentId">21CE001</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div style="padding: 24px; border-bottom: 1px solid #E5E7EB;">
+              <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 16px;">Price Calculation</h4>
+              <div class="receipt-row">
+                <span class="label">Base Price (per month)</span>
+                <span class="value" id="rcBasePerMonth">₹450</span>
+              </div>
+              <div class="receipt-row">
+                <span class="label" id="rcDurationLabel">× Duration (3 months)</span>
+                <span class="value" id="rcBaseTotal">₹1,350</span>
+              </div>
+              <div class="receipt-row" id="rcDiscountRow2" style="display: none;">
+                <span class="label">Student Discount (30%)</span>
+                <span class="value receipt-discount" id="rcDiscount2">- ₹405</span>
+              </div>
+              <div style="height: 1px; background: #E5E7EB; margin: 12px 0;"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 16px; font-weight: 600;">Final Amount Payable</span>
+                <span style="font-size: 22px; font-weight: 800; color: #2563EB;" id="rcFinalAmount">₹945</span>
+              </div>
+            </div>
+
+            <!-- Important Note -->
+            <div style="padding: 16px 24px; background: #FFFBEB; border-left: 3px solid #F59E0B; margin: 0;">
+              <p style="font-size: 13px; color: #92400E; line-height: 1.6;">
+                <i data-lucide="alert-triangle" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Once submitted, your application will be reviewed by admin. Payment will be required after approval. This amount is locked and cannot be changed later.
+              </p>
+            </div>
+
+            <!-- Form Nav -->
+            <div style="padding: 20px 24px; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-between; gap: 12px;">
+              <button type="button" class="btn btn-secondary btn-lg" onclick="prevStep()">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Edit Details
+              </button>
+              <button type="button" class="btn btn-primary btn-lg" id="confirmSubmitBtn">
+                <i data-lucide="check-circle" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Confirm & Submit <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Success Screen -->
+        <div id="step-6" class="apply-step-content">
+          <div class="card card-padded">
+            <div class="apply-success">
+              <div class="success-animation"><i data-lucide="party-popper" style="width:64px;height:64px;color:#16A34A"></i></div>
+              <h2 style="font-size: 24px; font-weight: 700; color: #16A34A; margin-bottom: 8px;">Application Submitted!</h2>
+              <p style="font-size: 14px; color: #6B7280; margin-bottom: 20px;">Your bus pass application has been submitted successfully.</p>
+
+              <div class="pass-id-display" id="generatedPassId">BP-2025-00000</div>
+
+              <div class="grid-2" style="margin: 24px 0; text-align: left;">
+                <div style="background: #F9FAFB; border-radius: 10px; padding: 16px;">
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Applicant</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="successName">Rahul Sharma</div>
+                </div>
+                <div style="background: #F9FAFB; border-radius: 10px; padding: 16px;">
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Route</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="successRoute">Surat → Songadh</div>
+                </div>
+                <div style="background: #F9FAFB; border-radius: 10px; padding: 16px;">
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Amount</div>
+                  <div style="font-size: 14px; font-weight: 600;" id="successAmount">₹630</div>
+                </div>
+                <div style="background: #F9FAFB; border-radius: 10px; padding: 16px;">
+                  <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px;">Status</div>
+                  <span class="badge badge-pending"><i data-lucide="hourglass" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Pending Review</span>
+                </div>
+              </div>
+
+              <p style="font-size: 13px; color: #6B7280; line-height: 1.6; margin-bottom: 24px;">
+                Admin will review your application within 24 hours. You'll be notified via email once approved.
+              </p>
+
+              <p id="applyCountdown" style="font-size: 12px; color: #6B7280; margin-bottom: 20px;">
+                Redirecting to status page in <strong>3</strong> seconds...
+              </p>
+
+              <div style="display: flex; gap: 12px; justify-content: center;">
+                <a href="status.html" class="btn btn-primary btn-lg"><i data-lucide="clipboard-list" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Check Status</a>
+                <a href="dashboard.html" class="btn btn-secondary btn-lg"><i data-lucide="home" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/apply-pass.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>

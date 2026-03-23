@@ -1,0 +1,1264 @@
+/* ============================================
+   BUS PASS MANAGEMENT SYSTEM - MASTER CSS
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #EFF6FF;
+  --nav-dark: #1E3A5F;
+  --success: #16A34A;
+  --success-light: #F0FDF4;
+  --danger: #DC2626;
+  --danger-light: #FEF2F2;
+  --warning: #F59E0B;
+  --warning-light: #FFFBEB;
+  --bg: #FFFFFF;
+  --bg-light: #F9FAFB;
+  --text-dark: #111827;
+  --text-mid: #374151;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+  --font: 'Poppins', sans-serif;
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.btn-md {
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+.btn-lg {
+  padding: 13px 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-xl {
+  padding: 16px 40px;
+  font-size: 16px;
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+/* ============================================
+   RECEIPT MODAL
+   ============================================ */
+.receipt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 300ms ease;
+}
+
+.receipt-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.receipt-modal-box {
+  background: white;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 380px;
+  max-height: 85vh;
+  min-height: 500px;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  transform: translateY(20px) scale(0.95);
+  transition: all 300ms ease;
+}
+
+.receipt-modal-overlay.active .receipt-modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.receipt-modal-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #1E5A96, #2563EB);
+  border-radius: 12px 12px 0 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.receipt-modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.receipt-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background 0.2s ease;
+}
+
+.receipt-modal-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.receipt-modal-body {
+  padding: 0;
+}
+
+/* ============================================
+   RENEWAL CONFIRMATION MODAL
+   ============================================ */
+.renewal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 300ms ease;
+}
+
+.renewal-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.renewal-modal-box {
+  background: white;
+  border-radius: 16px;
+  width: 85%;
+  max-width: 420px;
+  max-height: 85vh;
+  min-height: 550px;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  transform: translateY(20px) scale(0.95);
+  transition: all 300ms ease;
+}
+
+.renewal-modal-overlay.active .renewal-modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.renewal-modal-header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #1E5A96, #2563EB);
+  border-radius: 16px 16px 0 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.renewal-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.renewal-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: background 0.2s ease;
+}
+
+.renewal-modal-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.renewal-modal-body {
+  padding: 28px 24px;
+}
+
+.renewal-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.renewal-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.renewal-summary-item:last-child {
+  border-bottom: none;
+  padding-top: 18px;
+  margin-top: 12px;
+  border-top: 2px solid #E5E7EB;
+}
+
+.renewal-summary-label {
+  font-size: 14px;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.renewal-summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.renewal-summary-total .renewal-summary-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.renewal-summary-total .renewal-summary-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2563EB;
+}
+
+.renewal-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.renewal-modal-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-light);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-disabled {
+  background: #D1D5DB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-loading {
+  color: transparent;
+  position: relative;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid white;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input.error {
+  border-color: var(--danger);
+}
+
+.input.success {
+  border-color: var(--success);
+}
+
+.input-error-text {
+  font-size: 12px;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-success-text {
+  font-size: 12px;
+  color: var(--success);
+}
+
+.input-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .input {
+  padding-right: 44px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 18px;
+  padding: 4px;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-approved {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.badge-rejected {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-expired {
+  background: #F3F4F6;
+  color: #374151;
+}
+
+.badge-active {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.badge-inactive {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-paid {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.card-padded {
+  padding: 28px;
+}
+
+.card-sm {
+  padding: 20px;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: var(--bg-light);
+}
+
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 13px 16px;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background: #FAFBFF;
+}
+
+/* ============================================
+   SIDEBAR LAYOUT
+   ============================================ */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--nav-dark);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand h2 {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.sidebar-brand p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+}
+
+
+/* ============================================
+   UI POLISH — PROFESSIONAL SAAS ENHANCEMENTS
+   (append-only, no existing rules modified)
+   ============================================ */
+
+/* ── 1. PAGE LOAD FADE-IN ─────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: pageFadeIn 0.35s ease both;
+}
+
+/* ── 2. PROFESSIONAL SCROLLBAR ───────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* ── 3. GLOBAL TRANSITION LAYER ──────────── */
+a,
+button,
+.btn,
+.input,
+.card,
+.badge,
+.sidebar-nav-item,
+.nav-item,
+td,
+tr,
+.modal,
+.table-wrap,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+/* ── 4. BUTTON POLISH ────────────────────── */
+.btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+  will-change: transform;
+}
+
+.btn:not(.btn-disabled):not(.btn-loading):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn:not(.btn-disabled):not(.btn-loading):active {
+  transform: translateY(0px);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-success:hover {
+  background: #15803D;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+}
+
+.btn-danger:hover {
+  background: #B91C1C;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* ── 5. INPUT FOCUS GLOW ─────────────────── */
+.input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
+  background: #fff;
+}
+
+.input:hover:not(:focus) {
+  border-color: #9CA3AF;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
+  background: #fff;
+  outline: none;
+}
+
+.input.error:focus {
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.12);
+}
+
+.input.success:focus {
+  box-shadow: 0 0 0 3.5px rgba(22, 163, 74, 0.12);
+}
+
+select.input:focus,
+textarea.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
+}
+
+/* ── 6. CARD SHADOWS + HOVER LIFT ────────── */
+.card {
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  transform: translateY(-2px);
+}
+
+/* stat/info cards that shouldn't lift */
+.card-static:hover {
+  transform: none;
+}
+
+/* ── 7. TABLE ROW HIGHLIGHT ──────────────── */
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+tbody tr:hover td {
+  background: #F0F5FF;
+}
+
+/* ── 8. SIDEBAR NAV ITEMS ────────────────── */
+.sidebar-nav-item,
+.nav-item {
+  transition: background 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+  border-radius: var(--radius-sm);
+}
+
+.sidebar-nav-item:hover,
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  padding-left: 4px;
+}
+
+.sidebar-nav-item.active,
+.nav-item.active {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93C5FD;
+  box-shadow: inset 3px 0 0 #2563EB;
+}
+
+/* ── 9. MODAL SLIDE-UP ANIMATION ─────────── */
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal,
+[class*="modal"],
+[id*="modal"] {
+  animation: modalSlideUp 0.28s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+/* modal backdrop fade */
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-overlay,
+[class*="overlay"],
+[class*="backdrop"] {
+  animation: backdropFade 0.2s ease both;
+}
+
+/* ── 10. NAVBAR ELEVATION ────────────────── */
+/* landing navbar only — dashboard .topbar handled separately */
+nav.navbar,
+.navbar {
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* ── 11. BADGE MICRO-POLISH ──────────────── */
+.badge {
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* ── 12. SPACING & VISUAL CONSISTENCY ───── */
+.card-padded {
+  padding: 28px 28px;
+}
+
+.table-wrap {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th {
+  background: #F8FAFC;
+  border-bottom: 1.5px solid var(--border);
+}
+
+/* subtle first-row top border removal for cleanliness */
+tbody tr:first-child td {
+  border-top: none;
+}
+
+/* ── 13. FOCUS-VISIBLE RING (accessibility) ─ */
+:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── 14. SMOOTH LINK TRANSITIONS ─────────── */
+a {
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* ============================================
+   UI POLISH v2 — PROFESSIONAL SAAS ENHANCEMENTS
+   (append-only, no existing rules modified)
+   ============================================ */
+
+/* ── 1. PAGE LOAD FADE-IN ─────────────────── */
+@keyframes stylePageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: stylePageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── 2. PROFESSIONAL SCROLLBAR ───────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); }
+
+/* ── 3. GLOBAL TRANSITION LAYER ──────────── */
+a,
+button,
+.btn,
+.input,
+.card,
+.badge,
+.nav-item,
+.sidebar-user,
+td,
+tr,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+/* ── 4. BUTTON POLISH ────────────────────── */
+.btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+              background 0.18s ease, color 0.18s ease !important;
+  will-change: transform;
+}
+
+.btn:not(.btn-disabled):not(.btn-loading):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+}
+
+.btn:not(.btn-disabled):not(.btn-loading):active {
+  transform: translateY(0) !important;
+  box-shadow: none !important;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark) !important;
+  box-shadow: 0 6px 20px rgba(37,99,235,0.35) !important;
+}
+
+.btn-success:hover {
+  background: #15803D !important;
+  box-shadow: 0 6px 20px rgba(22,163,74,0.32) !important;
+}
+
+.btn-danger:hover {
+  background: #B91C1C !important;
+  box-shadow: 0 6px 20px rgba(220,38,38,0.28) !important;
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 4px 14px rgba(37,99,235,0.15) !important;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-light) !important;
+  color: var(--text-dark) !important;
+}
+
+/* ── 5. INPUT FOCUS GLOW ─────────────────── */
+.input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+              background 0.15s ease !important;
+}
+
+.input:hover:not(:focus):not(:disabled) {
+  border-color: #9CA3AF;
+}
+
+.input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3.5px rgba(37,99,235,0.11) !important;
+  background: #fff !important;
+}
+
+.input.error:focus {
+  box-shadow: 0 0 0 3.5px rgba(220,38,38,0.1) !important;
+}
+
+.input.success:focus {
+  box-shadow: 0 0 0 3.5px rgba(22,163,74,0.1) !important;
+}
+
+/* ── 6. CARD SHADOWS + HOVER LIFT ────────── */
+.card {
+  transition: box-shadow 0.22s ease, transform 0.22s ease,
+              border-color 0.22s ease !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05) !important;
+  transform: translateY(-2px);
+}
+
+/* Static cards that shouldn't lift */
+.card-static:hover {
+  transform: none !important;
+}
+
+/* ── 7. TABLE ROW HIGHLIGHT ──────────────── */
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+tbody tr:hover td {
+  background: #F0F5FF !important;
+}
+
+tbody tr:first-child td {
+  border-top: none;
+}
+
+th {
+  background: #F8FAFC;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.table-wrap {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ── 8. SIDEBAR NAV ITEMS ────────────────── */
+.nav-item {
+  transition: background 0.18s ease, color 0.18s ease,
+              transform 0.18s ease, box-shadow 0.18s ease !important;
+  border-radius: var(--radius-sm);
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.1) !important;
+  color: white !important;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35) !important;
+}
+
+/* ── 9. SIDEBAR USER ─────────────────────── */
+.sidebar-user {
+  transition: background 0.18s ease, transform 0.18s ease !important;
+}
+
+.sidebar-user:hover {
+  background: rgba(255,255,255,0.08) !important;
+  transform: translateX(2px);
+}
+
+/* ── 10. MODAL SLIDE-UP ANIMATION ────────── */
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal,
+[class*="modal-content"],
+[class*="modal-box"] {
+  animation: modalSlideUp 0.28s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+[class*="modal-overlay"],
+[class*="overlay"],
+[class*="backdrop"] {
+  animation: backdropFadeIn 0.2s ease both;
+}
+
+/* ── 11. TOPBAR / NAVBAR ELEVATION ───────── */
+/* Only apply to landing navbar — NOT to dashboard .topbar (handled in dashboard.css) */
+nav.navbar,
+.navbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06),
+              0 2px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* ── 12. BADGE POLISH ────────────────────── */
+.badge {
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* ── 13. LINK TRANSITIONS ────────────────── */
+a {
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+/* ── 14. FOCUS-VISIBLE RING ──────────────── */
+:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── 15. EYE BUTTON ──────────────────────── */
+.eye-btn {
+  transition: color 0.15s ease, transform 0.15s ease !important;
+}
+
+.eye-btn:hover {
+  color: var(--text-dark) !important;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* ── FLAT TOPBAR (all pages) ─────────────────────────────────── */
+/* Ensure no 3D shadow or blur on any page's topbar */
+.topbar {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  border-bottom: 1px solid #E2E8F0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Sidebar — white for user dashboard, dark navy preserved via dashboard.css specificity */
+.sidebar {
+  background: #FFFFFF;
+  border-right: 1px solid #E2E8F0;
+  box-shadow: 1px 0 0 #E2E8F0, 2px 0 8px rgba(0,0,0,0.04);
+}
+
+/* ============================================
+   APPLY-PASS & RENEW-PASS POLISH
+   ============================================ */
+
+/* ── FORM INPUTS ─────────────────────────── */
+.input {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #111827;
+  font-family: var(--font);
+  width: 100%;
+  outline: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+  outline: none;
+}
+
+.input::placeholder {
+  color: #9CA3AF;
+}
+
+/* Disabled inputs keep their own styling */
+.input:disabled {
+  background: #F3F4F6;
+  border-color: #E2E8F0;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+/* ── FORM CARD ───────────────────────────── */
+.card.card-padded,
+.card-padded {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 28px;
+}
+
+/* ── FORM LABELS ─────────────────────────── */
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* ── RADIO OPTIONS (Gender) ──────────────── */
+.radio-option {
+  transition: border-color 150ms ease, background 150ms ease,
+              box-shadow 150ms ease !important;
+}
+
+.radio-option:hover:not([style*="pointer-events: none"]):not([style*="pointer-events:none"]) {
+  border-color: #2563EB !important;
+  background: #F0F9FF !important;
+}
+
+.radio-option.selected {
+  border-color: #2563EB !important;
+  background: #EFF6FF !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12) !important;
+}
+
+/* ── NEXT / SUBMIT BUTTONS ───────────────── */
+.btn-primary {
+  background: #2563EB;
+  color: white;
+  height: 44px;
+  border-radius: 8px;
+  transition: background 200ms ease, transform 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.btn-primary:not(.btn-disabled):not([disabled]):hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+}
+
+.btn-primary:not(.btn-disabled):not([disabled]):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── RENEW SECTION HEADING ───────────────── */
+.renewal-section-heading,
+#durationSection h4,
+[style*="How would you like"] {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+
+/* ============================================
+   PROFILE PAGE — FORM CONTROL POLISH
+   ============================================ */
+
+.form-control {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #111827;
+  font-family: var(--font);
+  width: 100%;
+  outline: none;
+  transition: all 200ms ease;
+}
+
+.form-control:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: #9CA3AF;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background: #F3F4F6;
+  border-color: #E2E8F0;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+/* Save Changes button (profile page header) */
+#saveProfileBtn.btn-primary:not(.btn-disabled):not([disabled]) {
+  background: #2563EB;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  transition: all 200ms ease;
+}
+
+#saveProfileBtn.btn-primary:not(.btn-disabled):not([disabled]):hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+}
+
+
+/* ── NEXT BUTTON DISABLED STATE (apply-pass) ─ */
+.btn-primary.btn-disabled,
+.btn-primary[disabled],
+.btn-primary:disabled {
+  background: #E2E8F0 !important;
+  color: #9CA3AF !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renew Bus Pass - BusPass Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0">
+        <div style="width:36px;height:36px;background:#2563EB;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="bus" style="width:20px;height:20px;color:white;stroke-width:2"></i></div>
+        <div>
+          <div style="font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-0.3px"><span style="color:white">BusPass </span><span style="color:#60A5FA">Pro</span></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:0.3px">Passenger Portal</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN MENU</div>
+        
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px"></i></span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="apply-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="ticket" style="width:18px;height:18px"></i></span>
+          <span>Apply Bus Pass</span>
+        </a>
+
+        <a href="renew-pass.html" class="nav-item active">
+          <span class="nav-item-icon"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i></span>
+          <span>Renew Pass</span>
+        </a>
+
+        <a href="status.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px"></i></span>
+          <span>My Status</span>
+        </a>
+
+        <a href="show-pass.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="credit-card" style="width:18px;height:18px"></i></span>
+          <span>Show Pass</span>
+        </a>
+
+        <div class="nav-section-label">ACCOUNT</div>
+
+        <a href="transactions.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="wallet" style="width:18px;height:18px"></i></span>
+          <span>Transactions</span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-item-icon"><i data-lucide="user" style="width:18px;height:18px"></i></span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">R</div>
+          <div>
+            <div class="sidebar-user-name">Rahul Sharma</div>
+            <div class="sidebar-user-role">Passenger</div>
+          </div>
+        </div>
+
+        <a href="../index.html" class="nav-item" style="color: rgba(255, 100, 100, 0.8); margin-top: 8px;">
+          <span class="nav-item-icon"><i data-lucide="log-out" style="width:18px;height:18px"></i></span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+          <div>
+            <h1 class="topbar-title">Renew Bus Pass</h1>
+            <p class="topbar-subtitle">Renew your expired or expiring pass</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar">R</div>
+            <div class="topbar-username">Rahul Sharma</div>
+            <span class="topbar-chevron">▾</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="page-body">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h2>Renew Bus Pass</h2>
+            <p>Renew your expired or expiring pass</p>
+          </div>
+          <span class="badge badge-rejected">Expired</span>
+        </div>
+
+        <!-- EXPIRED PASS CARD -->
+        <div class="expired-pass-card">
+          <div class="expired-pass-header">
+            <h3><i data-lucide="alert-triangle" style="width:18px;height:18px;color:#F59E0B;vertical-align:middle;flex-shrink:0"></i> Your Pass Has Expired</h3>
+            <span class="badge badge-rejected">Expired</span>
+          </div>
+          <div class="expired-pass-body">
+            <div class="expired-detail">
+              <label>Pass ID</label>
+              <span>BP-2025-00842</span>
+            </div>
+            <div class="expired-detail">
+              <label>Route</label>
+              <span>Surat → Songadh</span>
+            </div>
+            <div class="expired-detail">
+              <label>Bus Type</label>
+              <span>Express</span>
+            </div>
+            <div class="expired-detail">
+              <label>Pass Type</label>
+              <span>Student</span>
+            </div>
+            <div class="expired-detail">
+              <label>Valid Till</label>
+              <span>30 Apr 2025</span>
+            </div>
+            <div class="expired-detail">
+              <label>Expired</label>
+              <span style="color: #DC2626;">3 days ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RENEWAL TYPE SELECTION -->
+        <div style="margin-bottom: 28px;">
+          <h4 style="font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 16px;">How would you like to renew?</h4>
+          
+          <div class="renewal-type-grid">
+            <!-- Quick Renew -->
+            <div class="renewal-type-card" id="quickRenewCard" onclick="selectRenewalType('quick', event)">
+              <div class="renewal-type-icon" style="background: #EFF6FF;"><i data-lucide="zap" style="width:24px;height:24px;color:#2563EB"></i></div>
+              <div class="renewal-type-title">Quick Renew</div>
+              <div class="renewal-type-desc">Renew with same details. Fastest option — no changes needed.</div>
+              <div class="renewal-feature-list">
+                <div class="renewal-feature-item">Same route (Surat → Songadh)</div>
+                <div class="renewal-feature-item">Same bus type (Express)</div>
+                <div class="renewal-feature-item">Same pass type (Student)</div>
+                <div class="renewal-feature-item">Instant processing</div>
+              </div>
+            </div>
+
+            <!-- Modify & Renew -->
+            <div class="renewal-type-card" id="modifyRenewCard" onclick="selectRenewalType('modify', event)">
+              <div class="renewal-type-icon" style="background: #F5F3FF;"><i data-lucide="pencil" style="width:24px;height:24px;color:#7C3AED"></i></div>
+              <div class="renewal-type-title">Modify & Renew</div>
+              <div class="renewal-type-desc">Change route, bus type or pass type before renewing.</div>
+              <div class="renewal-feature-list">
+                <div class="renewal-feature-item">Change route</div>
+                <div class="renewal-feature-item">Change bus type</div>
+                <div class="renewal-feature-item">Student → Passenger</div>
+                <div class="renewal-feature-item">Admin will verify changes</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modify Form (hidden by default) -->
+          <div class="modify-form-card" id="modifyForm">
+            <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 4px;">Update Your Details</h4>
+            <p style="font-size: 13px; color: #6B7280; margin-bottom: 20px;">Changes will apply to renewed pass. Admin will verify all changes.</p>
+            
+            <div style="height: 1px; background: #E5E7EB; margin-bottom: 20px;"></div>
+            
+            <div class="grid-2" style="margin-bottom: 16px;">
+              <!-- Route -->
+              <div class="form-group">
+                <label class="label">Route</label>
+                <select id="renewRoute" class="input" onchange="updateRenewPrices()">
+                  <option value="surat-songadh" selected>Surat → Songadh</option>
+                  <option value="surat-navsari">Surat → Navsari</option>
+                  <option value="surat-bharuch">Surat → Bharuch</option>
+                  <option value="surat-ankleshwar">Surat → Ankleshwar</option>
+                </select>
+              </div>
+
+              <!-- Bus Type -->
+              <div class="form-group">
+                <label class="label">Bus Type</label>
+                <select id="renewBusType" class="input" onchange="updateRenewPrices()">
+                  <option value="express" selected><i data-lucide="zap"></i> Express</option>
+                  <option value="local"><i data-lucide="bus"></i> Local</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Pass Type -->
+            <div class="form-group">
+              <label class="label">Pass Type</label>
+              <div class="pass-type-mini-grid">
+                <div class="pass-type-mini-card selected" id="renewStudentCard" onclick="selectRenewPassType('student')">
+                  <span class="pass-type-mini-icon"><i data-lucide="graduation-cap" style="width:24px;height:24px;color:#2563EB"></i></span>
+                  <div class="pass-type-mini-title">Student</div>
+                  <div class="pass-type-mini-badge">30% Discount</div>
+                </div>
+                <div class="pass-type-mini-card" id="renewPassengerCard" onclick="selectRenewPassType('passenger')">
+                  <span class="pass-type-mini-icon"><i data-lucide="briefcase" style="width:24px;height:24px;color:#2563EB"></i></span>
+                  <div class="pass-type-mini-title">Passenger</div>
+                  <div class="pass-type-mini-badge" style="color: #6B7280;">Regular fare</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student ID Upload (shown only when Student is selected) -->
+            <div id="studentIdUploadSection" style="margin-top: 16px;">
+              <label class="label">Student ID Card <span style="color:#DC2626;">*</span></label>
+              <div class="file-upload" id="renewIdUploadArea" onclick="document.getElementById('renewIdInput').click()" style="cursor:pointer;padding:16px;">
+                <div class="file-upload-icon"><i data-lucide="id-card" style="width:28px;height:28px;color:#2563EB"></i></div>
+                <p style="margin:6px 0 2px;font-size:13px;font-weight:600;">Upload Student ID Card</p>
+                <span style="font-size:12px;color:#6B7280;">JPG, PNG, PDF (max 5MB)</span>
+              </div>
+              <input type="file" id="renewIdInput" style="display:none;" accept="image/*,.pdf" onchange="handleRenewIdFile(this)">
+              <div id="renewIdPreview" style="display:none; margin-top:10px; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:8px; padding:10px 14px; align-items:center; justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <i data-lucide="file-text" style="width:20px;height:20px;color:#2563EB;flex-shrink:0"></i>
+                  <div>
+                    <div id="renewIdFileName" style="font-size:13px;font-weight:600;color:#111827;"></div>
+                    <div id="renewIdFileSize" style="font-size:11px;color:#6B7280;"></div>
+                  </div>
+                </div>
+                <button onclick="removeRenewIdFile()" style="background:none;border:none;cursor:pointer;color:#DC2626;padding:4px;">
+                  <i data-lucide="x" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <p id="renewIdError" style="display:none;font-size:12px;color:#DC2626;margin-top:4px;"><i data-lucide="alert-circle" style="width:12px;height:12px;vertical-align:middle;flex-shrink:0"></i> Student ID card is required</p>
+            </div>
+
+            <!-- Info note -->
+            <div style="background: #EFF6FF; border-left: 3px solid #2563EB; border-radius: 8px; padding: 10px 14px; margin-top: 16px; font-size: 12px; color: #1E3A8A;">
+              <i data-lucide="info" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Changing pass type or route will be reviewed by admin. Student discount requires valid college ID on record.
+            </div>
+          </div>
+        </div>
+
+        <!-- RENEWAL OPTIONS SECTION -->
+        <div id="durationSection" style="display: none;">
+          <h4 style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 16px;">Select Renewal Duration</h4>
+
+          <!-- RENEWAL OPTION 1 -->
+          <div class="renewal-option-card duration-renewal-card" id="option1" onclick="selectRenewal(1, event)">
+            <h4 style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 6px;">1 Month Renewal</h4>
+            <p style="font-size: 13px; color: #6B7280; margin-bottom: 12px;">Surat → Songadh | Express</p>
+            <div style="font-size: 24px; font-weight: 800; color: #2563EB; margin-bottom: 4px;" id="price1m">₹315</div>
+            <small style="font-size: 12px; color: #6B7280;">Base ₹450 − 30% discount</small>
+          </div>
+
+          <!-- RENEWAL OPTION 2 -->
+          <div class="renewal-option-card duration-renewal-card" id="option2" onclick="selectRenewal(3, event)">
+            <div class="renewal-recommended"><i data-lucide="star" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Popular</div>
+            <h4 style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 6px;">3 Months Renewal</h4>
+            <p style="font-size: 13px; color: #6B7280; margin-bottom: 12px;">Surat → Songadh | Express</p>
+            <div style="font-size: 24px; font-weight: 800; color: #2563EB; margin-bottom: 4px;" id="price3m">₹945</div>
+            <small style="font-size: 12px; color: #6B7280;">Base ₹1,350 − 30% discount</small>
+          </div>
+
+          <!-- RENEWAL OPTION 3 -->
+          <div class="renewal-option-card duration-renewal-card" id="option3" onclick="selectRenewal(6, event)">
+            <h4 style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 6px;">6 Months Renewal</h4>
+            <p style="font-size: 13px; color: #6B7280; margin-bottom: 12px;">Surat → Songadh | Express</p>
+            <div style="font-size: 24px; font-weight: 800; color: #2563EB; margin-bottom: 4px;" id="price6m">₹1,890</div>
+            <small style="font-size: 12px; color: #6B7280;">Base ₹2,700 − 30% discount</small>
+            <div style="margin-top: 8px;">
+              <small style="font-size: 12px; color: #16A34A; font-weight: 600;"><i data-lucide="piggy-bank" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Save ₹810 vs monthly!</small>
+            </div>
+          </div>
+
+          <!-- RENEW BUTTON -->
+          <button class="btn btn-primary btn-lg btn-full btn-disabled" id="renewBtn" disabled style="margin-top: 24px;" onclick="showRenewalModal()">
+            Select duration to continue →
+          </button>
+        </div>
+
+        <!-- RENEWAL SUCCESS SCREEN -->
+        <div class="renewal-success" id="renewalSuccess">
+          <div class="success-animation"><i data-lucide="party-popper" style="width:64px;height:64px;color:#16A34A"></i></div>
+          <h2 style="font-size: 24px; font-weight: 700; color: #16A34A; margin-bottom: 8px;">Pass Renewed Successfully!</h2>
+          <p style="font-size: 14px; color: #6B7280; margin-bottom: 24px;">Your bus pass has been renewed. Complete payment to activate it.</p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 500px; margin: 20px auto; background: #F9FAFB; padding: 20px; border-radius: 12px;">
+            <div style="text-align: left;">
+              <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Pass ID</div>
+              <div style="font-size: 14px; font-weight: 600; color: #111827;">BP-2025-00842</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Route</div>
+              <div style="font-size: 14px; font-weight: 600; color: #111827;">Surat → Songadh</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">New Validity</div>
+              <div style="font-size: 14px; font-weight: 600; color: #111827;" id="successPeriod">1 May – 31 Jul 2025</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 11px; color: #6B7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Amount</div>
+              <div style="font-size: 14px; font-weight: 600; color: #111827;" id="successAmount">₹945</div>
+            </div>
+          </div>
+
+          <span class="badge badge-pending" style="margin-bottom: 20px; display: inline-block;"><i data-lucide="hourglass" style="width:14px;height:14px;vertical-align:middle;flex-shrink:0"></i> Payment Required</span>
+
+          <p class="body-sm text-muted" style="margin-bottom: 24px;">Complete payment to activate your renewed pass.</p>
+
+          <div style="display: flex; gap: 12px; justify-content: center; max-width: 400px; margin: 0 auto;">
+            <a href="payment.html" class="btn btn-primary btn-lg" style="flex: 1;"><i data-lucide="credit-card" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> Pay Now <i data-lucide="arrow-right" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i></a>
+            <a href="status.html" class="btn btn-secondary btn-lg" style="flex: 1;"><i data-lucide="clipboard-list" style="width:16px;height:16px;vertical-align:middle;flex-shrink:0"></i> View Status</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDEBAR OVERLAY (Mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- RENEWAL CONFIRMATION MODAL -->
+  <div class="renewal-modal-overlay" id="renewalModal">
+    <div class="renewal-modal-box">
+      <div class="renewal-modal-header">
+        <div class="renewal-modal-title">
+          <i data-lucide="refresh-cw" style="width:20px;height:20px"></i>
+          Confirm Renewal
+        </div>
+        <button class="renewal-modal-close" onclick="closeRenewalModal()">×</button>
+      </div>
+      <div class="renewal-modal-body">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div style="width: 56px; height: 56px; background: #EFF6FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <i data-lucide="refresh-cw" style="width:28px;height:28px;color:#2563EB"></i>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 700; color: #111827; margin: 0 0 6px;">Renew Your Bus Pass</h3>
+          <p style="font-size: 14px; color: #6B7280; margin: 0;">Review your renewal details before confirming</p>
+        </div>
+
+        <div id="modalRenewalSummary">
+          <!-- Summary will be populated by JavaScript -->
+        </div>
+
+        <div class="renewal-modal-actions">
+          <button onclick="closeRenewalModal()" class="btn btn-secondary btn-lg">Cancel</button>
+          <button onclick="confirmModalRenewal()" class="btn btn-primary btn-lg" id="confirmRenewalBtn">
+            <i data-lucide="credit-card" style="width:16px;height:16px"></i>
+            Confirm Renewal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/renew-pass.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function() {if(typeof lucide !== 'undefined')lucide.createIcons();});</script>
+</body>
+</html>
